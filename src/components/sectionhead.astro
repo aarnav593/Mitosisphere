@@ -1,11 +1,22 @@
-<div class="mb-8 text-center">
-  <h2 class="text-4xl font-bold text-gray-50">
+---
+interface Props {
+  eyebrow?: string;
+  align?: "center" | "left";
+  class?: string;
+}
+
+const { eyebrow, align = "center", class: className } = Astro.props;
+const centered = align === "center";
+---
+
+<div class:list={[centered ? "mx-auto text-center max-w-3xl" : "max-w-3xl", className]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2 class="font-display mt-4 text-4xl md:text-5xl font-medium leading-[1.1]">
     <slot name="title" />
   </h2>
-
-  {Astro.slots.has('desc') && (
-    <div class="mt-2 text-lg text-gray-400">
+  {Astro.slots.has("desc") && (
+    <p class:list={["mt-5 text-lg text-ink-muted", centered && "mx-auto max-w-2xl"]}>
       <slot name="desc" />
-    </div>
+    </p>
   )}
 </div>

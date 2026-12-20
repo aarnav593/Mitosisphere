@@ -1,109 +1,54 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Link from "@components/ui/link.astro";
-import { Icon } from "astro-icon/components";
 import Container from "@components/container.astro";
-import '../styles/global.css';
-
+import PageHeader from "@components/PageHeader.astro";
+import { Icon } from "astro-icon/components";
+import { programs, links } from "@utils/site";
 ---
 
-<Layout title="Mitosisphere - Initiatives">
-  <div class="border-b border-gray-700" style="background-color: var(--color-bg);">
-    <Container class="text-center pt-24 pb-16 md:pt-32 md:pb-20">
-      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-50">
-        Our Initiatives
-      </h1>
-      <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-400 mt-6">
-        Comprehensive resources designed to power your biology journey, from competitions to mentorship.
-      </p>
+<Layout title="Programs" description="Competitions, Lamnhaj's Guide to USABO, monthly challenges and free mentorship from Mitosisphere.">
+  <PageHeader
+    eyebrow="Programs"
+    description="Resources designed to power your biology journey, from competitions to one-on-one mentorship."
+  >
+    Four ways to <span class="accent-italic">level up.</span>
+  </PageHeader>
+
+  <section class="py-20 md:py-28">
+    <Container>
+      <div class="mx-auto max-w-5xl space-y-5">
+        {programs.map((p, i) => (
+          <article class="reveal panel grid gap-8 p-8 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-10 md:p-10">
+            <span class="icon-chip lg"><Icon name={p.icon} class="h-7 w-7" /></span>
+            <div>
+              <h2 class="font-display text-3xl font-medium">{p.title}</h2>
+              <p class="mt-3 text-ink-muted leading-relaxed">{p.long}</p>
+              <p class="mt-4 text-sm font-medium text-ink-muted">{p.tags.join("  ·  ")}</p>
+            </div>
+            <a
+              href={p.href}
+              {...(p.external ? { target: "_blank", rel: "noopener" } : {})}
+              class:list={["btn self-start md:self-center", i === 0 ? "btn-primary" : "btn-secondary"]}
+            >
+              {p.cta} <Icon name="uil:arrow-right" class="h-5 w-5" />
+            </a>
+          </article>
+        ))}
+      </div>
     </Container>
-  </div>
+  </section>
 
-  <main>
-    <section class="py-16 md:py-24" style="background-color: var(--color-card-bg);">
-      <Container>
-        <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-
-          <!-- Lamnahj -->
-          <div class="card p-8">
-            <div class="flex items-center gap-3 mb-3">
-              <Icon name="uil:book-open" class="w-8 h-8 flex-shrink-0" style="color: var(--color-logo-purple);" />
-              <h3 class="text-2xl font-bold text-gray-100">Lamnhaj's Guide to USABO</h3>
-            </div>
-            <p class="text-gray-400 leading-relaxed">
-              A USABO Finalist-reviewed 200-page textbook with detailed topic guides and strategies for approaching the USABO. Included are nearly 300 practice problems, 2 full-length practice exams with solutions, exam pacing strategies, and more!
-            </p>
-            <div class="mt-6">
-              <Link
-                href="https://guide.mitosisphere.org"
-                target="_blank"
-                rel="noopener"
-                class:list={["inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-lg hero-button"]}>
-                Open Lamnhaj &rarr;
-              </Link>
-            </div>
-          </div>
-
-          <!-- Competitions -->
-          <div class="card p-8">
-            <div class="flex items-center gap-3 mb-3">
-              <Icon name="uil:trophy" class="w-8 h-8 flex-shrink-0" style="color: var(--color-logo-blue);" />
-              <h3 class="text-2xl font-bold text-gray-100">Competitions</h3>
-            </div>
-            <p class="text-gray-400 leading-relaxed">
-              Challenge yourself with our comprehensive competition suite: the p + q series (Opens &amp; Semifinals mirroring USABO difficulty), Mitosisphere BioBowl (Science Bowl format), and Monthly Challenges for continuous practice throughout the year.
-            </p>
-            <div class="mt-6">
-              <Link
-                href="/competitions"
-                class:list={["inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-lg hero-button"]}>
-                Learn More &rarr;
-              </Link>
-            </div>
-          </div>
-
-          <!-- Monthly Challenges -->
-          <div class="card p-8">
-            <div class="flex items-center gap-3 mb-3">
-              <Icon name="uil:calendar-alt" class="w-8 h-8 flex-shrink-0" style="color: var(--color-logo-purple);" />
-              <h3 class="text-2xl font-bold text-gray-100">Monthly Challenges</h3>
-            </div>
-            <p class="text-gray-400 leading-relaxed">
-              Stay sharp year-round! New question sets released every month with varied difficulty levels, community discussions, and detailed solutions to keep your skills fresh between competition seasons.
-            </p>
-            <div class="mt-6">
-              <Link
-                href="https://discord.com/invite/Sq3nTXyS6D"
-                target="_blank"
-                rel="noopener"
-                class:list={["inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-lg hero-button"]}>
-                Join Discord &rarr;
-              </Link>
-            </div>
-          </div>
-
-          <!-- Mentorship Program -->
-          <div class="card p-8">
-            <div class="flex items-center gap-3 mb-3">
-              <Icon name="uil:users-alt" class="w-8 h-8 flex-shrink-0" style="color: var(--color-logo-blue);" />
-              <h3 class="text-2xl font-bold text-gray-100">Mentorship Program</h3>
-            </div>
-            <p class="text-gray-400 leading-relaxed">
-              Free personalized coaching from IBO medalists and ISEF finalists. Get expert guidance on USABO preparation, research competitions, internship applications, and more.
-            </p>
-            <div class="mt-6">
-              <Link
-                href="https://docs.google.com/forms/d/e/1FAIpQLSeNus46S6bVyhOg34M5q6AKYT6MIoIsTjNDT9EixfXXbRxBCw/viewform"
-                target="_blank"
-                rel="noopener"
-                class:list={["inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-lg hero-button"]}>
-                Apply Now &rarr;
-              </Link>
-            </div>
-          </div>
-
+  <section class="pb-24 md:pb-32">
+    <Container>
+      <div class="panel mx-auto flex max-w-5xl flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-10">
+        <div>
+          <h2 class="font-display text-2xl md:text-3xl font-medium">Not sure where to start?</h2>
+          <p class="mt-2 text-ink-muted">Ask in our Discord. 700+ students and staff are happy to point you in the right direction.</p>
         </div>
-      </Container>
-    </section>
-  </main>
+        <a href={links.discord} target="_blank" rel="noopener" class="btn btn-primary shrink-0">
+          <Icon name="simple-icons:discord" class="h-4 w-4" /> Join the Discord
+        </a>
+      </div>
+    </Container>
+  </section>
 </Layout>

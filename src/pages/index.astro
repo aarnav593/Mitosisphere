@@ -1,175 +1,257 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Link from "@components/ui/link.astro";
-import { Icon } from "astro-icon/components";
 import Container from "@components/container.astro";
 import Sectionhead from "@components/sectionhead.astro";
-import '../styles/global.css';
+import HeroVisual from "@components/HeroVisual.astro";
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import { currentExam, links, programs, stats, testimonials, partners } from "@utils/site";
+import { allMembers, staffPhoto } from "@utils/team";
 
-const testimonials = [
-  {
-    name: 'Eric Liu',
-    title: '2x USABO Finalist, IBO Silver Medalist',
-    wide: true,
-    quote: "Mitosisphere is a great organization that provided countless opportunities for me to grow in biology. Their online resources and practice problems allowed me to prepare for USABO in an engaging way, especially through the homework they provided for Baology. Monthly challenges and mock opens gave me realistic tests to gauge my readiness for the real competition. The community is also super welcoming and helpful, making Mitosisphere a great place to develop your skills!"
-  },
-  {
-    name: 'Ajay Sawant',
-    title: '2026 USABO Finalist',
-    quote: "Mitosisphere introduced me to a warm and welcoming biology community that really helped to cultivate my love and appreciation for the biological world. I first learned about Mitosisphere through the monthly challenges, which helped me to prepare for the USABO Open and Semifinal exams by introducing me to a plethora of topics with the necessary depth to appreciate and understand them. Lamnhaj's Guide to USABO also helps greatly with this; it not only provides practice questions like the monthly challenges, but also provides a structured curriculum on all the topics. Additionally, the staff and community have an infectious passion for biology, which helped me to connect with the content on a deeper level."
-  },
-  {
-    name: 'Theenash Sengupta',
-    title: '2026 USABO Finalist',
-    quote: "Combining creative question writers, a polished training platform, and airtight competition schedules, Mitosisphere is an organization like few others. Each one of their problems helped me see biology from a new angle, elegantly integrating concepts from every corner of the textbook canon and helping build confidence in problem-solving. I strongly recommend checking out their long list of resources for anyone interested in beginning a journey in competitive biology!"
-  },
-];
+const [featured, ...otherTestimonials] = testimonials;
+const featuredPhoto = staffPhoto(featured.photo);
+
+const previewMembers = allMembers.filter((m) => staffPhoto(m.photo)).slice(0, 7);
+const extraCount = allMembers.length - previewMembers.length;
+
+const initials = (name: string) =>
+  name.split(" ").map((w) => w[0]).slice(0, 2).join("");
 ---
 
-<Layout title="Mitosisphere: Multiplying Success, One Division at a Time">
-  <style>
-    .join-team-section {
-      background-color: #1E1B4B;
-    }
-    .join-team-section h2,
-    .join-team-section p {
-      color: white;
-    }
-    .join-team-section .link-primary {
-      background-color: white;
-      color: #1E1B4B;
-      font-weight: 700;
-      box-shadow: 0 4px 14px 0 rgba(0,0,0,0.2);
-    }
-    .join-team-section .link-primary:hover {
-       background-color: #E0E7FF;
-    }
-  </style>
+<Layout title="Advanced Biology Made Accessible">
+  <!-- ================= HERO ================= -->
+  <section class="relative overflow-hidden">
+    <Container class="relative grid items-center gap-12 pt-14 pb-20 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-28">
+      <div>
+        <h1 class="font-display text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem] font-medium">
+          Advanced biology, made <span class="accent-italic">accessible.</span>
+        </h1>
 
-  <div style="background-color: var(--color-bg);">
-    <Container class="text-center pt-16 pb-16 md:pt-24 md:pb-20">
-      <img src="/logo.png" alt="Mitosisphere Logo" class="mx-auto w-40 h-40 md:w-52 md:h-52 mb-8" />
-      <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight text-gray-50">
-        Advanced Biology Made <span style="color: var(--color-logo-text);">Accessible</span>.
-      </h1>
-      <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-400 mt-6">
-        Mitosisphere provides expert-designed resources for competitive biology.
-      </p>
-      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-        <Link
-          href="/initiatives"
-          class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg shadow-sm hero-button"
-        >
-          Explore Resources
-        </Link>
-        <Link
-          href="/competitions"
-          class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg shadow-sm hero-secondary-button"
-        >
-          View Competitions
-        </Link>
+        <p class="mt-6 max-w-xl text-lg md:text-xl text-ink-muted">
+          Mitosisphere creates USABO-style exams, a 200-page study guide, monthly problem sets and one-on-one mentorship for students preparing for biology olympiads.
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row gap-3">
+          <a href={currentExam.registerUrl} target="_blank" rel="noopener" class="btn btn-primary">
+            Register for p+q=1
+            <Icon name="uil:arrow-right" class="h-5 w-5" />
+          </a>
+          <a href="/initiatives" class="btn btn-secondary">Explore our programs</a>
+        </div>
+
+        <div class="mt-10 flex items-center gap-4">
+          <div class="flex shrink-0 -space-x-2.5">
+            {previewMembers.slice(0, 4).map((m) => (
+              <Image src={staffPhoto(m.photo)!} alt="" width={80} height={80} format="webp" class="h-9 w-9 rounded-full object-cover ring-2 ring-paper" style={m.photoPosition ? `object-position:${m.photoPosition}` : undefined} />
+            ))}
+          </div>
+          <p class="text-sm text-ink-muted">
+            Written by a team of <span class="font-semibold text-ink">25+</span> olympiad students, finalists and medalists
+          </p>
+        </div>
+      </div>
+
+      <HeroVisual />
+    </Container>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="border-y border-line bg-white">
+    <Container>
+      <dl class="grid grid-cols-2 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <div class:list={[
+            "px-2 py-10 md:py-12 text-center lg:text-left lg:px-8",
+            i % 2 === 1 && "border-l border-line",
+            i >= 2 && "border-t border-line lg:border-t-0",
+            i === 2 && "lg:border-l",
+          ]}>
+            <dt class="sr-only">{s.label}</dt>
+            <dd class="font-display text-4xl md:text-5xl font-medium text-ink">{s.value}</dd>
+            <dd class="mt-2 text-sm md:text-[0.95rem] text-ink-muted">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </Container>
+  </section>
+
+  <!-- ================= PROGRAMS ================= -->
+  <section class="py-24 md:py-32">
+    <Container>
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <Sectionhead eyebrow="What we do" align="left">
+          <Fragment slot="title">Everything you need, from your first textbook to the <span class="accent-italic">national finals.</span></Fragment>
+        </Sectionhead>
+        <a href="/initiatives" class="text-link shrink-0">All programs <Icon name="uil:arrow-right" class="h-5 w-5" /></a>
+      </div>
+
+      <div class="mt-14 grid gap-5 md:grid-cols-2">
+        {programs.map((p, i) => (
+          <a
+            href={p.href}
+            {...(p.external ? { target: "_blank", rel: "noopener" } : {})}
+            class="reveal panel panel-hover group flex flex-col p-7 md:p-9"
+            style={`transition-delay:${(i % 2) * 80}ms`}
+          >
+            <div class="flex items-start justify-between gap-6">
+              <h3 class="font-display text-2xl md:text-[1.7rem] font-medium">{p.title}</h3>
+              <span class="icon-chip"><Icon name={p.icon} class="h-6 w-6" /></span>
+            </div>
+            <p class="mt-3 text-ink-muted">{p.short}</p>
+            <span class="text-link mt-auto pt-7">{p.cta} <Icon name="uil:arrow-right" class="h-5 w-5" /></span>
+          </a>
+        ))}
       </div>
     </Container>
-  </div>
+  </section>
 
-  <main>
-    <section class="pb-16 md:pb-24" style="background-color: var(--color-bg);">
-      <Container>
-        <div class="featured-card p-8 md:p-12 max-w-5xl mx-auto text-center">
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-50">Winter p+q=1 Opens Exam</h2>
-          <p class="text-sm font-semibold tracking-wider mt-3" style="color: var(--color-logo-blue);">
-            Registration open now!
-          </p>
-          <p class="text-lg text-gray-400 mt-4 max-w-2xl mx-auto">
-            Take our 50-question multiple-choice exam, similar in difficulty and structure to the
-            USABO Open Exam. $100 in prizes and certificates for the top performers!
-          </p>
-          <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="https://docs.google.com/forms/d/e/1FAIpQLSfvz0A6KJ-w-PZnE0HFdQbkCSOZcAdx2VlmRnZpPiJSIZNUOw/viewform?usp=header"
-              target="_blank"
-              rel="noopener"
-              class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg shadow-sm hero-button"
-            >
-              Register Now
-            </Link>
-            <Link
-              href="/rules.pdf"
-              target="_blank"
-              rel="noopener"
-              class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg shadow-sm hero-secondary-button"
-            >
-              <Icon name="uil:file-alt" class="w-5 h-5 mr-2" />
-              Read the Rules
-            </Link>
+  <!-- ================= COMPETITION PATH ================= -->
+  <section class="border-y border-line bg-white py-24 md:py-32">
+    <Container>
+      <Sectionhead eyebrow="Our competitions">
+        <Fragment slot="title">Practice the USABO, <span class="accent-italic">round for round.</span></Fragment>
+        <Fragment slot="desc">Two annual exams that match the format and difficulty of the real thing, so test day feels familiar.</Fragment>
+      </Sectionhead>
+
+      <div class="mt-16 grid items-stretch gap-5 lg:grid-cols-[1fr_auto_1fr_1fr]">
+        <div class="reveal panel p-8" style="background:var(--paper)">
+          <span class="pill">Round 1 &middot; Opens</span>
+          <p class="font-display mt-6 text-4xl italic text-ink">p + q = 1</p>
+          <p class="mt-4 text-ink-muted">Mirrors the USABO Open Exam: 50 multiple-choice questions in 50 minutes, 5 choices each.</p>
+        </div>
+        <div class="hidden lg:flex items-center text-ink-muted/50" aria-hidden="true"><Icon name="uil:arrow-right" class="h-8 w-8" /></div>
+        <div class="reveal panel p-8" style="transition-delay:80ms;background:var(--paper)">
+          <span class="pill aqua">Round 2 &middot; Semifinal</span>
+          <p class="font-display mt-6 text-4xl italic text-ink">(p + q)<sup class="text-2xl">2</sup> = 1</p>
+          <p class="mt-4 text-ink-muted">Mirrors the USABO Semifinal: 100 questions in 120 minutes, 65 multiple-choice and 35 multiple true/false.</p>
+        </div>
+        <div class="reveal lg:ml-6 rounded-2xl bg-brand-700 p-8 text-white" style="transition-delay:160ms">
+          <span class="pill" style="color:rgba(255,255,255,0.75)">Now open</span>
+          <p class="font-display mt-6 text-3xl font-medium leading-tight text-white">{currentExam.name}</p>
+          <p class="mt-3 text-white/80">{currentExam.date}. $100 in prizes and certificates for the top performers.</p>
+          <div class="mt-7 flex flex-wrap gap-2.5">
+            <a href={currentExam.registerUrl} target="_blank" rel="noopener" class="btn btn-light btn-sm">Register now</a>
+            <a href={links.rules} target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Read the rules</a>
           </div>
         </div>
-      </Container>
-    </section>
+      </div>
 
-    <section class="py-16 md:py-24 border-y border-gray-700" style="background-color: var(--color-card-bg);">
-      <Container>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-center max-w-4xl mx-auto">
+      <p class="mt-10 text-center text-ink-muted">
+        Want to practice first? <a href="/archives" class="text-link">Browse past exams and solutions <Icon name="uil:arrow-right" class="h-4 w-4" /></a>
+      </p>
+    </Container>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section id="testimonials" class="py-24 md:py-32 scroll-mt-20">
+    <Container>
+      <Sectionhead eyebrow="Testimonials">
+        <Fragment slot="title">Hear from <span class="accent-italic">USABO finalists</span> in our community.</Fragment>
+      </Sectionhead>
+
+      <figure class="reveal panel relative mx-auto mt-16 max-w-5xl overflow-hidden p-8 md:p-14">
+        <Icon name="bx:bxs-quote-alt-left" class="pointer-events-none absolute right-8 top-8 h-20 w-20 text-[#F0F0F3] md:right-12 md:top-10" aria-hidden="true" />
+        <div class="relative">
           <div>
-            <p class="text-5xl font-extrabold" style="color: var(--color-logo-blue);">1500+</p>
-            <p class="text-gray-300 mt-3 text-lg">Exam Competitors from 19 Countries</p>
-          </div>
-          <div>
-            <p class="text-5xl font-extrabold" style="color: var(--color-logo-purple);">700+</p>
-            <p class="text-gray-300 mt-3 text-lg">Active Discord Community Members</p>
+            <blockquote>
+              <p class="font-display text-xl md:text-[1.65rem] leading-relaxed text-ink">&ldquo;{featured.quote}&rdquo;</p>
+            </blockquote>
+            <figcaption class="mt-8 flex items-center gap-4">
+              {featuredPhoto && (
+                <Image src={featuredPhoto} alt="" width={112} height={112} format="webp" class="h-14 w-14 rounded-full object-cover ring-1 ring-line" />
+              )}
+              <div>
+                <p class="font-semibold text-ink">{featured.name}</p>
+                <p class="text-sm text-brand-600 font-medium">{featured.title}</p>
+              </div>
+            </figcaption>
           </div>
         </div>
-      </Container>
-    </section>
+      </figure>
 
-    <section id="testimonials" class="py-16 md:py-24" style="background-color: var(--color-bg);">
-      <Container>
-        <Sectionhead>
-          <Fragment slot="title">Testimonials</Fragment>
-          <Fragment slot="desc">Hear from the <span style="color: var(--color-logo-purple);">students</span> who have been part of our community.</Fragment>
-        </Sectionhead>
-        <div class="grid grid-cols-1 md:grid-cols-2 items-start gap-8 mt-12 max-w-6xl mx-auto">
-          {testimonials.map(testimonial => (
-            <figure class:list={["card p-8 md:p-10", { "md:col-span-2": testimonial.wide }]}>
-              <blockquote class="text-gray-300 leading-relaxed text-lg">
-                &ldquo;{testimonial.quote}&rdquo;
-              </blockquote>
-              <figcaption class="mt-6 font-semibold" style="color: var(--color-logo-text);">
-                &mdash; {testimonial.name}, <span class="text-gray-400 font-medium">{testimonial.title}</span>
-              </figcaption>
-            </figure>
+      <div class="mx-auto mt-5 grid max-w-5xl gap-5 md:grid-cols-2">
+        {otherTestimonials.map((t, i) => (
+          <figure class="reveal panel flex flex-col p-8 md:p-10" style={`transition-delay:${i * 80}ms`}>
+            <Icon name="bx:bxs-quote-alt-left" class="h-8 w-8 text-[#DCDCE3]" />
+            <blockquote class="mt-4 text-ink-soft leading-relaxed">{t.quote}</blockquote>
+            <figcaption class="mt-auto flex items-center gap-3 pt-8">
+              <span class="avatar-fallback h-11 w-11 rounded-full text-sm" aria-hidden="true">{initials(t.name)}</span>
+              <div>
+                <p class="font-semibold text-ink">{t.name}</p>
+                <p class="text-sm text-brand-600 font-medium">{t.title}</p>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- ================= PARTNERS ================= -->
+  <section class="border-y border-line bg-white py-14">
+    <Container>
+      <p class="text-center text-sm font-medium lowercase text-ink-muted">In partnership with</p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-14 gap-y-8">
+        {partners.map((p) => (
+          <a href={p.href} target="_blank" rel="noopener" class="opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0">
+            <img src={p.img} alt={p.name} class="h-9 md:h-11 w-auto mix-blend-multiply" loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- ================= TEAM PREVIEW ================= -->
+  <section class="py-24 md:py-32">
+    <Container>
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <Sectionhead eyebrow="Who we are" align="left">
+            <Fragment slot="title">Built by students who've <span class="accent-italic">sat these exams</span> themselves.</Fragment>
+            <Fragment slot="desc">Our writers, organizers and engineers include USABO finalists and IBO medalists. Every question we publish is written and reviewed by people who know what the real thing feels like.</Fragment>
+          </Sectionhead>
+          <div class="mt-9 flex flex-col sm:flex-row gap-3">
+            <a href="/team" class="btn btn-primary">Meet the team</a>
+            <a href={links.staffApplication} target="_blank" rel="noopener" class="btn btn-secondary">Join us</a>
+          </div>
+        </div>
+
+        <div class="reveal grid grid-cols-4 gap-3 md:gap-4">
+          {previewMembers.map((m, i) => (
+            <div class:list={["overflow-hidden rounded-2xl ring-1 ring-line aspect-[4/5]", i % 2 === 1 && "translate-y-6"]}>
+              <Image src={staffPhoto(m.photo)!} alt={m.name} width={240} format="webp" quality={75} class="h-full w-full object-cover" style={m.photoPosition ? `object-position:${m.photoPosition}` : undefined} />
+            </div>
           ))}
+          <a href="/team" class:list={["flex aspect-[4/5] flex-col items-center justify-center rounded-2xl border border-line bg-white text-ink transition hover:border-brand-300 hover:text-brand-700", previewMembers.length % 2 === 1 && "translate-y-6"]}>
+            <span class="font-display text-3xl font-medium">+{extraCount}</span>
+            <span class="text-xs text-ink-muted">more</span>
+          </a>
         </div>
-      </Container>
-    </section>
+      </div>
+    </Container>
+  </section>
 
-    <section class="join-team-section py-16 md:py-24">
-      <Container class="text-center max-w-4xl mx-auto">
-        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight">Join Our Team</h2>
-        <p class="text-lg md:text-xl mt-6 opacity-90">
-          Interested in our mission? Apply today. We are especially looking to expand our outreach team!
-        </p>
-        <div class="mt-10 flex flex-col md:flex-row gap-4 justify-center">
-            <Link
-              href="https://forms.gle/jePabrYs13KvFSqt9"
-              target="_blank"
-              class:list={["link-primary inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg shadow-sm"]}
-              rel="noopener"
-            >
-              <Icon name="uil:file-alt" class="w-5 h-5 mr-2" />
-              Staff Application
-            </Link>
-            <Link
-              href="https://discord.com/invite/Sq3nTXyS6D"
-              target="_blank"
-              class:list={["link-primary inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg shadow-sm !bg-white/10 !text-white hover:!bg-white/20"]}
-              rel="noopener"
-            >
-              <Icon name="simple-icons:discord" class="w-5 h-5 mr-2" />
-              Join Our Discord
-            </Link>
+  <!-- ================= CTA ================= -->
+  <section class="pb-24 md:pb-32">
+    <Container>
+      <div class="rounded-3xl bg-brand-700 px-8 py-16 text-center md:px-16 md:py-20">
+        <div>
+          <h2 class="font-display mx-auto max-w-3xl text-4xl md:text-5xl font-medium leading-tight text-white">
+            Help the next generation of biologists <span class="italic">divide and conquer.</span>
+          </h2>
+          <p class="mx-auto mt-5 max-w-xl text-lg text-white/80">
+            We're looking for question writers, organizers and especially outreach team members. Or just come hang out with 700+ biology nerds.
+          </p>
+          <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href={links.staffApplication} target="_blank" rel="noopener" class="btn btn-light">
+              <Icon name="uil:file-alt" class="h-5 w-5" /> Staff application
+            </a>
+            <a href={links.discord} target="_blank" rel="noopener" class="btn btn-outline-light">
+              <Icon name="simple-icons:discord" class="h-4 w-4" /> Join our Discord
+            </a>
           </div>
-      </Container>
-    </section>
-  </main>
+        </div>
+      </div>
+    </Container>
+  </section>
 </Layout>

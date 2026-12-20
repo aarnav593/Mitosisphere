@@ -1,88 +1,107 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
-import '../styles/global.css';
+import PageHeader from "@components/PageHeader.astro";
+import { Icon } from "astro-icon/components";
+import { links } from "@utils/site";
 
 const textbooks = [
   {
-    title: "Campbell's Biology",
-    img: '/textbooks/campbell.png',
-    desc: "Campbell's Biology is the essential textbook for those beginning their journey in biology competitions. It presents foundational concepts in a clear, engaging, and accessible manner!"
+    title: "Campbell Biology",
+    topic: "Foundations",
+    img: "/textbooks/campbell.png",
+    desc: "The essential textbook for those beginning their journey in biology competitions. It presents foundational concepts in a clear, engaging, and accessible manner.",
   },
   {
     title: "Vander's Human Physiology",
-    img: '/textbooks/vander.png',
-    desc: "Vander's Human Physiology is an excellent textbook for anyone seeking to deepen their knowledge in anatomy and physiology. It's comprehensive, concise, and has detailed and understandable explanations."
+    topic: "Anatomy & physiology",
+    img: "/textbooks/vander.png",
+    desc: "An excellent textbook for deepening your knowledge of anatomy and physiology. Comprehensive and concise, with detailed, understandable explanations.",
   },
   {
-    title: "Raven's Biology of Plants",
-    img: '/textbooks/raven.png',
-    desc: "Raven's Biology of Plants is the book when it comes to plants, covering all the painstaking details of plant physiology, taxonomy, evolution, and morphology."
+    title: "Raven Biology of Plants",
+    topic: "Plant biology",
+    img: "/textbooks/raven.png",
+    desc: "The book when it comes to plants, covering all the painstaking details of plant physiology, taxonomy, evolution, and morphology.",
   },
   {
-    title: "Brooker's Genetics - Analysis & Principles",
-    img: '/textbooks/brooker.png',
-    desc: "Brooker's Genetics is an amazing way to improve genetics skills, covering critical genetics concepts and the relevant molecular biology in addition to helping students with genetics problem-solving skills."
+    title: "Brooker's Genetics: Analysis & Principles",
+    topic: "Genetics",
+    img: "/textbooks/brooker.png",
+    desc: "Covers critical genetics concepts and the relevant molecular biology, while building the problem-solving skills genetics questions demand.",
   },
   {
-    title: "Albert's Molecular Biology of the Cell",
-    img: '/textbooks/alberts.png',
-    desc: "Albert's Molecular Biology of the Cell is the one and only molecular biology textbook when it comes to success in competition biology, covering almost everything there is to know about the topic."
+    title: "Alberts' Molecular Biology of the Cell",
+    topic: "Molecular & cell biology",
+    img: "/textbooks/alberts.png",
+    desc: "The molecular biology textbook for competition biology, covering almost everything there is to know about the topic.",
   },
   {
-    title: "Lehninger's Principles of Biochemistry",
-    img: '/textbooks/lehninger.png',
-    desc: "Lehninger's Principles of Biochemistry is a fantastic exposition in biochemistry. The detailed reaction schemes and structures in the book help build intuition for biochemical problems."
+    title: "Lehninger Principles of Biochemistry",
+    topic: "Biochemistry",
+    img: "/textbooks/lehninger.png",
+    desc: "A fantastic exposition of biochemistry. Its detailed reaction schemes and structures help build intuition for biochemical problems.",
   },
 ];
 ---
 
-<Layout title="Resources - Mitosisphere">
-  <script is:inline id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<Layout title="Resources" description="Recommended textbooks and practice materials for biology olympiad preparation.">
+  <PageHeader
+    eyebrow="Resources"
+    description="Recommended reading and practice materials for biology as a whole, as well as for our competitions."
+  >
+    A reading list for <span class="accent-italic">future olympians.</span>
+  </PageHeader>
 
-  <div class="border-b border-gray-700" style="background-color: var(--color-bg);">
-    <Container class="text-center pt-24 pb-16 md:pt-32 md:pb-20">
-      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-50">
-        Resources
-      </h1>
-      <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-400 mt-6">
-        A collection of useful resources, intended to assist with biology as a whole in addition to our competitions.
-      </p>
+  <!-- Our materials -->
+  <section class="py-20 md:py-24">
+    <Container>
+      <div class="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
+        <a href={links.guide} target="_blank" rel="noopener" class="panel panel-hover group flex flex-col p-8 md:col-span-2">
+          <span class="pill">Our own textbook</span>
+          <h2 class="font-display mt-5 text-3xl md:text-4xl font-medium">Lamnhaj's Guide to USABO</h2>
+          <p class="mt-3 max-w-xl text-ink-muted">200 pages of USABO Finalist-reviewed topic guides, nearly 300 practice problems and 2 full-length practice exams with solutions.</p>
+          <span class="text-link mt-auto pt-7">Open the guide <Icon name="uil:arrow-right" class="h-5 w-5" /></span>
+        </a>
+        <div class="panel flex flex-col p-8">
+          <span class="icon-chip aqua"><Icon name="uil:file-alt" class="h-6 w-6" /></span>
+          <h2 class="font-display mt-5 text-2xl font-medium">p+q=1 practice exam</h2>
+          <p class="mt-2 text-ink-muted">A sample paper in the format of our Opens exam.</p>
+          <div class="mt-auto flex flex-wrap gap-2 pt-6">
+            <a href="/practice-test.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Exam</a>
+            <a href="/practice-answers.pdf" target="_blank" rel="noopener" class="btn btn-sm bg-brand-50 text-brand-700 hover:bg-brand-100">Answers</a>
+          </div>
+        </div>
+      </div>
     </Container>
-  </div>
+  </section>
 
-  <main>
-    <section class="py-16 md:py-24" style="background-color: var(--color-card-bg);">
-      <Container>
-        <div class="text-center">
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-50">Sample Tests</h2>
-        </div>
-        <div class="mt-8 text-lg md:text-xl leading-loose max-w-3xl mx-auto text-center">
-          <a href="/practice-test.pdf" class="text-blue-400 hover:text-blue-300 transition-colors">\(p+q=1\) Practice Exam</a><br>
-          <a href="/practice-answers.pdf" class="text-blue-400 hover:text-blue-300 transition-colors">\(p+q=1\) Practice Exam Answers</a>
-        </div>
-      </Container>
-    </section>
+  <!-- Textbooks -->
+  <section class="border-t border-line bg-white py-20 md:py-28">
+    <Container>
+      <div class="mx-auto max-w-6xl">
+        <p class="eyebrow">Recommended textbooks</p>
+        <h2 class="font-display mt-4 text-4xl md:text-5xl font-medium">The canon</h2>
+        <p class="mt-4 max-w-2xl text-lg text-ink-muted">Six books that cover nearly everything the USABO asks about. Start with Campbell, then go deep on the subjects you need.</p>
 
-    <section class="py-16 md:py-24 border-t border-gray-700" style="background-color: var(--color-bg);">
-      <Container>
-        <div class="text-center">
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-50">Textbooks</h2>
-        </div>
-        <div class="grid md:grid-cols-3 gap-y-16 md:gap-16 mx-auto max-w-4xl mt-12">
-          {textbooks.map(book => (
-            <div class="text-center">
-              <img
-                src={book.img}
-                alt={`Cover of ${book.title}`}
-                class="h-[329px] w-[272px] mx-auto rounded-lg mb-8 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40"
-              />
-              <p class="font-bold text-xl mb-2 text-gray-100">{book.title}</p>
-              <p class="text-gray-400">{book.desc}</p>
-            </div>
+        <div class="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {textbooks.map((book, i) => (
+            <article class="reveal group" style={`transition-delay:${(i % 3) * 70}ms`}>
+              <div class="flex aspect-[4/3] items-center justify-center rounded-2xl bg-paper p-6 ring-1 ring-line">
+                <img
+                  src={book.img}
+                  alt={`Cover of ${book.title}`}
+                  loading="lazy"
+                  class="h-full w-auto rounded-md shadow-[0_12px_30px_-10px_rgba(22,18,42,0.35)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-1deg]"
+                />
+              </div>
+              <p class="mt-5 text-sm font-medium lowercase text-brand-600">{book.topic}</p>
+              <h3 class="font-display mt-1.5 text-xl font-medium">{book.title}</h3>
+              <p class="mt-2 text-[0.95rem] text-ink-muted">{book.desc}</p>
+            </article>
           ))}
         </div>
-      </Container>
-    </section>
-  </main>
+      </div>
+    </Container>
+  </section>
 </Layout>

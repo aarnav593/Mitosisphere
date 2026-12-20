@@ -1,6 +1,88 @@
-<footer class="py-8 border-t" style="background-color: var(--color-card-bg); border-color: var(--color-border);">
-  <p class="text-sm text-center" style="color: var(--color-subtle-text);">
-    &copy; {new Date().getFullYear()} Mitosisphere. All Rights Reserved. &bull;
-    <a href="/contact" class="hover:underline" style="color: var(--color-body);">Contact Us</a>
-  </p>
+---
+import Container from "@components/container.astro";
+import { Icon } from "astro-icon/components";
+import { links } from "@utils/site";
+
+const columns = [
+  {
+    heading: "Explore",
+    items: [
+      { title: "Programs", href: "/initiatives" },
+      { title: "Competitions", href: "/competitions" },
+      { title: "Archives", href: "/archives" },
+      { title: "Resources", href: "/resources" },
+    ],
+  },
+  {
+    heading: "About",
+    items: [
+      { title: "Our team", href: "/team" },
+      { title: "Partners", href: "/partners" },
+      { title: "Testimonials", href: "/#testimonials" },
+      { title: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    heading: "Get involved",
+    items: [
+      { title: "Lamnhaj's Guide", href: links.guide, external: true },
+      { title: "Mentorship program", href: links.mentorshipApplication, external: true },
+      { title: "Staff application", href: links.staffApplication, external: true },
+      { title: "Exam updates", href: links.updatesSignup, external: true },
+    ],
+  },
+];
+---
+
+<footer class="border-t border-line bg-white">
+  <Container>
+    <div class="grid gap-12 py-16 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a href="/" class="flex items-center gap-2.5">
+          <img src="/logo-mark.svg" class="h-10 w-10" alt="" width="40" height="40" />
+          <span class="font-display text-xl font-semibold text-ink">Mitosisphere</span>
+        </a>
+        <p class="mt-4 max-w-xs text-[0.95rem] text-ink-muted">
+          Advanced biology, made accessible. Exams, guides and mentorship for biology olympiad students worldwide.
+        </p>
+        <div class="mt-6 flex items-center gap-2">
+          <a href={links.discord} target="_blank" rel="noopener" aria-label="Discord" class="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-ink-soft transition-colors hover:border-[#C9C9D2] hover:text-brand-600">
+            <Icon name="simple-icons:discord" class="w-4 h-4" />
+          </a>
+          <a href={links.instagram} target="_blank" rel="noopener" aria-label="Instagram" class="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-ink-soft transition-colors hover:border-[#C9C9D2] hover:text-brand-600">
+            <Icon name="uil:instagram" class="w-5 h-5" />
+          </a>
+          <a href={`mailto:${links.email}`} aria-label="Email" class="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-ink-soft transition-colors hover:border-[#C9C9D2] hover:text-brand-600">
+            <Icon name="uil:envelope" class="w-5 h-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7">
+      {columns.map((col) => (
+        <div>
+          <p class="text-sm font-medium lowercase text-ink">{col.heading}</p>
+          <ul class="mt-4 space-y-2.5">
+            {col.items.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
+                  class="text-[0.95rem] text-ink-muted transition-colors hover:text-brand-600"
+                >
+                  {item.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2 border-t border-line py-6 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {new Date().getFullYear()} Mitosisphere. All rights reserved.</p>
+      <a href={`mailto:${links.email}`} class="hover:text-brand-600">{links.email}</a>
+    </div>
+  </Container>
 </footer>

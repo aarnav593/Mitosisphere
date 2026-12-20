@@ -1,66 +1,68 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
+import PageHeader from "@components/PageHeader.astro";
 import { Icon } from "astro-icon/components";
-import '../styles/global.css';
+import { links } from "@utils/site";
+
+const channels = [
+  {
+    icon: "uil:envelope",
+    title: "General inquiries & partnerships",
+    body: "For general questions, collaboration opportunities, or partnership requests, reach out to our main team.",
+    label: links.email,
+    href: `mailto:${links.email}`,
+  },
+  {
+    icon: "uil:wrench",
+    title: "Technical problems & other concerns",
+    body: "For website issues, technical bugs, or any other concerns not covered above, contact our technical team.",
+    label: links.techEmail,
+    href: `mailto:${links.techEmail}`,
+    aqua: true,
+  },
+];
 ---
 
-<Layout title="Contact - Mitosisphere">
-  <style>
-    .email-link {
-      color: var(--color-logo-text);
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
+<Layout title="Contact" description="Get in touch with the Mitosisphere team.">
+  <PageHeader
+    eyebrow="Contact"
+    description="Have a question or want to get in touch? Reach out to the right team below."
+  >
+    We'd love to <span class="accent-italic">hear from you.</span>
+  </PageHeader>
 
-    .email-link:hover {
-      color: #8B8BED;
-    }
-  </style>
+  <section class="py-20 md:py-24">
+    <Container>
+      <div class="mx-auto grid max-w-5xl gap-5 md:grid-cols-2">
+        {channels.map((c) => (
+          <div class="panel flex flex-col p-8 md:p-10">
+            <span class:list={["icon-chip", c.aqua && "aqua"]}><Icon name={c.icon} class="h-6 w-6" /></span>
+            <h2 class="font-display mt-6 text-2xl font-medium">{c.title}</h2>
+            <p class="mt-3 text-ink-muted">{c.body}</p>
+            <a href={c.href} class="text-link mt-auto break-all pt-7">{c.label} <Icon name="uil:arrow-right" class="h-5 w-5 shrink-0" /></a>
+          </div>
+        ))}
+      </div>
 
-  <div class="border-b border-gray-700" style="background-color: var(--color-bg);">
-    <Container class="text-center pt-24 pb-16 md:pt-32 md:pb-20">
-      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-50">
-        Contact Us
-      </h1>
-      <p class="text-lg md:text-xl max-w-2xl mx-auto text-gray-400 mt-6">
-        Have a question or want to get in touch? Reach out to the right team below.
-      </p>
+      <div class="mx-auto mt-5 grid max-w-5xl gap-5 sm:grid-cols-2">
+        <a href={links.discord} target="_blank" rel="noopener" class="panel panel-hover flex items-center gap-4 p-6">
+          <span class="icon-chip"><Icon name="simple-icons:discord" class="h-5 w-5" /></span>
+          <div>
+            <p class="font-semibold text-ink">Discord</p>
+            <p class="text-sm text-ink-muted">Chat with staff and 700+ students</p>
+          </div>
+          <Icon name="uil:arrow-up-right" class="ml-auto h-5 w-5 text-ink-muted" />
+        </a>
+        <a href={links.instagram} target="_blank" rel="noopener" class="panel panel-hover flex items-center gap-4 p-6">
+          <span class="icon-chip aqua"><Icon name="uil:instagram" class="h-6 w-6" /></span>
+          <div>
+            <p class="font-semibold text-ink">Instagram</p>
+            <p class="text-sm text-ink-muted">@mitosisphere</p>
+          </div>
+          <Icon name="uil:arrow-up-right" class="ml-auto h-5 w-5 text-ink-muted" />
+        </a>
+      </div>
     </Container>
-  </div>
-
-  <main>
-    <section class="py-16 md:py-24" style="background-color: var(--color-card-bg);">
-      <Container>
-        <div class="max-w-xl mx-auto space-y-8">
-
-          <div class="card p-8">
-            <Icon name="uil:envelope" class="w-8 h-8 mb-5" style="color: var(--color-logo-blue);" />
-            <h3 class="text-xl font-bold text-gray-100 mb-2">General Inquiries &amp; Partnerships</h3>
-            <p class="text-gray-400 leading-relaxed mb-6">
-              For general questions, collaboration opportunities, or partnership requests, reach out to our main team.
-            </p>
-            <a href="mailto:mitosisphere@gmail.com" class="email-link">
-              mitosisphere@gmail.com
-            </a>
-          </div>
-
-          <div class="card p-8">
-            <div class="mb-5">
-              <span class="text-3xl">🛠️</span>
-            </div>
-            <h3 class="text-xl font-bold text-gray-100 mb-2">Technical Problems & Other Concerns</h3>
-            <p class="text-gray-400 leading-relaxed mb-6">
-              For website issues, technical bugs, or any other concerns not covered above, contact our technical team.
-            </p>
-            <a href="mailto:aarnavsuwal@gmail.com" class="email-link">
-              aarnavsuwal@gmail.com
-            </a>
-          </div>
-
-        </div>
-      </Container>
-    </section>
-  </main>
+  </section>
 </Layout>

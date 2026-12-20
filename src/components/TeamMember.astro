@@ -1,38 +1,44 @@
 ---
-import { Image } from 'astro:assets';
+import { Image } from "astro:assets";
+import { staffPhoto, type Member } from "@utils/team";
 
-interface Props {
-  name: string;
-  role: string;
-  imgSrc?: string;
-  /* CSS object-position override for photos that need reframing */
-  photoPosition?: string;
+interface Props extends Member {
+  size?: "lg" | "md" | "sm";
+  hideRole?: boolean;
 }
 
-const { name, role, imgSrc, photoPosition } = Astro.props;
+const { name, role, photo, photoPosition, size = "md", hideRole = false } = Astro.props;
+const img = staffPhoto(photo);
 
 const initials = name
-  .split(' ')
+  .split(" ")
   .filter(Boolean)
-  .map(w => w[0].toUpperCase())
+  .map((w) => w[0].toUpperCase())
   .slice(0, 2)
-  .join('');
+  .join("");
+
+const widths = { lg: 520, md: 360, sm: 280 };
 ---
-<div class="text-center">
-  {imgSrc ? (
-    <Image
-      src={imgSrc}
-      alt={`Profile photo of ${name}`}
-      width={160}
-      height={160}
-      format="webp"
-      loading="lazy"
-      class="mx-auto avatar-photo"
-      style={photoPosition ? `object-position: ${photoPosition};` : undefined}
-    />
-  ) : (
-    <div class="avatar-fallback mx-auto" aria-hidden="true">{initials}</div>
-  )}
-  <h3 class="text-xl font-bold mt-4 text-gray-100">{name}</h3>
-  <p class="text-base font-semibold" style="color: var(--color-logo-text);">{role}</p>
-</div>
+
+<figure class="group">
+  <div class="relative overflow-hidden rounded-2xl bg-[#EDEDF0] ring-1 ring-line aspect-[4/5]">
+    {img ? (
+      <Image
+        src={img}
+        alt={`Photo of ${name}`}
+        width={widths[size]}
+        format="webp"
+        quality={78}
+        loading="lazy"
+        class="avatar-photo h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
+        style={photoPosition ? `object-position: ${photoPosition};` : undefined}
+      />
+    ) : (
+      <div class="avatar-fallback h-full w-full text-4xl" aria-hidden="true">{initials}</div>
+    )}
+  </div>
+  <figcaption class="mt-3.5">
+    <p class:list={["font-semibold text-ink leading-snug", size === "lg" ? "text-xl" : "text-base"]}>{name}</p>
+    {!hideRole && <p class:list={["text-ink-muted", size === "lg" ? "text-base" : "text-sm"]}>{role}</p>}
+  </figcaption>
+</figure>

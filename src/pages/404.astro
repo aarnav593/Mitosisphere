@@ -7,10 +7,12 @@ import Layout from '@layouts/Layout.astro';
     <img src="/logo.png" alt="Bouncing Logo" class="logo" />
   </div>
 
-<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-    <div class="text-center">
-      <h1 class="text-6xl lg:text-7xl font-bold text-gray-100 drop-shadow-lg">404 (You're in the Wrong Place)</h1>
-      <p class="text-xl mt-4 text-gray-400 drop-shadow-md">Maybe you were looking for one of my sister cells?</p>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none px-6">
+    <div class="text-center rounded-3xl bg-paper/80 backdrop-blur-sm px-8 py-10">
+      <p class="eyebrow no-rule justify-center">Error 404</p>
+      <h1 class="font-display mt-3 text-5xl lg:text-7xl font-medium">You're in the <span class="accent-italic">wrong place.</span></h1>
+      <p class="text-xl mt-4 text-ink-muted">Maybe you were looking for one of my sister cells?</p>
+      <a href="/" class="btn btn-primary mt-8 pointer-events-auto">Back to home</a>
     </div>
   </div>
 </Layout>
@@ -23,7 +25,7 @@ import Layout from '@layouts/Layout.astro';
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: #111827;
+    background-color: var(--paper);
     overflow: hidden;
   }
 

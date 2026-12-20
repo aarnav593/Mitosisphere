@@ -1,9 +1,9 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Link from "@components/ui/link.astro";
-import { Icon } from "astro-icon/components";
 import Container from "@components/container.astro";
-import '../styles/global.css';
+import PageHeader from "@components/PageHeader.astro";
+import { Icon } from "astro-icon/components";
+import { links } from "@utils/site";
 
 interface Paper {
   title: string;
@@ -28,74 +28,89 @@ const pastExams: Paper[] = [
   { title: "p+q=1 Practice Exam", exam: "/archives/practice-sample-exam.pdf", solutions: "/archives/practice-sample-solutions.pdf" },
 ];
 
-const bioBowlPackets = "https://drive.google.com/drive/folders/1gE4E0yDEKsnk9jYXM4ORd59xIVn2EmE4?usp=sharing";
-
 const sections = [
-  { heading: "p+q=1 and (p+q)²=1 Exams", icon: "uil:file-alt", color: "var(--color-logo-blue)", papers: pastExams },
-  { heading: "Monthly Challenges", icon: "uil:calendar-alt", color: "var(--color-logo-purple)", papers: monthlyChallenges },
+  { id: "exams", heading: "p+q=1 and (p+q)²=1 exams", blurb: "Full past papers from our USABO-style competitions.", icon: "uil:file-alt", aqua: false, papers: pastExams },
+  { id: "monthly", heading: "Monthly challenges", blurb: "Shorter problem sets released throughout the year.", icon: "uil:calendar-alt", aqua: true, papers: monthlyChallenges },
 ];
-
-const btn = "inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded-lg";
 ---
 
-<Layout title="Mitosisphere - Archives">
-  <div class="border-b border-gray-700" style="background-color: var(--color-bg);">
-    <Container class="text-center pt-24 pb-16 md:pt-32 md:pb-20">
-      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-50">
-        Archives
-      </h1>
-      <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-400 mt-6">
-        Past exams and solutions from our p+q=1 and (p+q)²=1 competitions, monthly challenges, and BioBowl.
-      </p>
-    </Container>
-  </div>
+<Layout title="Archives" description="Past p+q=1 and (p+q)²=1 exams, monthly challenges and BioBowl packets, with full solutions.">
+  <PageHeader
+    eyebrow="Archives"
+    description="Past exams and solutions from our p+q=1 and (p+q)²=1 competitions, monthly challenges, and BioBowl."
+  >
+    Every paper, <span class="accent-italic">free to practice.</span>
+  </PageHeader>
 
-  <main>
-    <section class="py-16 md:py-24" style="background-color: var(--color-card-bg);">
-      <Container>
-        <div class="max-w-4xl mx-auto space-y-16">
-          {sections.map(section => (
-            <div>
-              <div class="flex items-center gap-3 mb-6">
-                <Icon name={section.icon} class="w-8 h-8 flex-shrink-0" style={`color: ${section.color};`} />
-                <h2 class="text-3xl font-bold tracking-tight text-gray-50">{section.heading}</h2>
+  <section class="py-20 md:py-24">
+    <Container>
+      <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[220px_1fr]">
+        <!-- Jump links -->
+        <nav class="hidden lg:block" aria-label="Archive sections">
+          <div class="sticky top-28 space-y-1">
+            <p class="mb-3 text-sm font-medium lowercase text-ink-muted">On this page</p>
+            {sections.map((s) => (
+              <a href={`#${s.id}`} class="block rounded-lg px-3 py-2 text-[0.95rem] text-ink-soft hover:bg-brand-50 hover:text-brand-700">{s.heading}</a>
+            ))}
+            <a href="#biobowl" class="block rounded-lg px-3 py-2 text-[0.95rem] text-ink-soft hover:bg-brand-50 hover:text-brand-700">BioBowl packets</a>
+          </div>
+        </nav>
+
+        <div class="space-y-16">
+          {sections.map((section) => (
+            <div id={section.id} class="scroll-mt-28">
+              <div class="flex items-center gap-4">
+                <span class:list={["icon-chip", section.aqua && "aqua"]}><Icon name={section.icon} class="h-6 w-6" /></span>
+                <div>
+                  <h2 class="font-display text-3xl font-medium">{section.heading}</h2>
+                  <p class="text-ink-muted">{section.blurb}</p>
+                </div>
               </div>
-              <div class="space-y-4">
-                {section.papers.map(paper => (
-                  <div class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <h3 class="text-lg font-semibold text-gray-100">{paper.title}</h3>
-                    <div class="flex gap-3">
+              <ul class="panel mt-6 divide-y divide-line overflow-hidden">
+                {section.papers.map((paper) => (
+                  <li class="flex flex-col gap-4 px-6 py-5 transition-colors hover:bg-[#FAFAFB] sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex items-center gap-3">
+                      <Icon name="uil:file" class="h-5 w-5 shrink-0 text-ink-muted" />
+                      <h3 class="text-[1.05rem] font-semibold">{paper.title}</h3>
+                    </div>
+                    <div class="flex gap-2">
                       {paper.exam && (
-                        <Link href={paper.exam} target="_blank" rel="noopener" class:list={[btn, "hero-button"]}>
-                          Exam
-                        </Link>
+                        <a href={paper.exam} target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                          <Icon name="uil:file-download-alt" class="h-4 w-4" /> Exam
+                        </a>
                       )}
                       {paper.solutions && (
-                        <Link href={paper.solutions} target="_blank" rel="noopener" class:list={[btn, "hero-secondary-button"]}>
-                          Solutions
-                        </Link>
+                        <a href={paper.solutions} target="_blank" rel="noopener" class="btn btn-sm bg-brand-50 text-brand-700 hover:bg-brand-100">
+                          <Icon name="uil:check-circle" class="h-4 w-4" /> Solutions
+                        </a>
                       )}
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
 
-          <div>
-            <div class="flex items-center gap-3 mb-6">
-              <Icon name="uil:bolt-alt" class="w-8 h-8 flex-shrink-0" style="color: #EAB308;" />
-              <h2 class="text-3xl font-bold tracking-tight text-gray-50">BioBowl Packets</h2>
+          <div id="biobowl" class="scroll-mt-28">
+            <div class="flex items-center gap-4">
+              <span class="icon-chip" style="background:#FEF6E4;color:#B86E0A;"><Icon name="uil:bolt-alt" class="h-6 w-6" /></span>
+              <div>
+                <h2 class="font-display text-3xl font-medium">BioBowl packets</h2>
+                <p class="text-ink-muted">Rapid-fire questions in Science Bowl format.</p>
+              </div>
             </div>
-            <div class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <h3 class="text-lg font-semibold text-gray-100">All BioBowl packets</h3>
-              <Link href={bioBowlPackets} target="_blank" rel="noopener" class:list={[btn, "hero-button"]}>
-                Open Packets &rarr;
-              </Link>
+            <div class="panel mt-6 flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+              <div class="flex items-center gap-3">
+                <Icon name="uil:folder" class="h-5 w-5 shrink-0 text-ink-muted" />
+                <h3 class="text-[1.05rem] font-semibold">All BioBowl packets</h3>
+              </div>
+              <a href={links.bioBowlPackets} target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                Open in Google Drive <Icon name="uil:external-link-alt" class="h-4 w-4" />
+              </a>
             </div>
           </div>
         </div>
-      </Container>
-    </section>
-  </main>
+      </div>
+    </Container>
+  </section>
 </Layout>

@@ -1,210 +1,103 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
+import PageHeader from "@components/PageHeader.astro";
 import TeamMember from "@components/TeamMember.astro";
-import '../styles/global.css';
+import { Icon } from "astro-icon/components";
+import { leadershipTeam, sectionLeads, generalTeam, advisoryBoard } from "@utils/team";
+import { links } from "@utils/site";
 
-const leadershipTeam = [
-  {
-    name: 'Jake Rosenblum',
-    role: 'Co-President',
-    imgSrc: '/Staff_Photos/Staff photos/Jake.JPG'
-  },
-  {
-    name: 'Shriyan Junnuthulla',
-    role: 'Co-President',
-    imgSrc: '/Staff_Photos/Staff photos/Shriyan.png'
-  }
-];
-
-const sectionLeads = [
-  {
-    name: 'Anish Kunapareddy',
-    role: 'Head of Content',
-    imgSrc: '/Staff_Photos/Staff photos/AnishKunapareddy.png'
-  },
-  {
-    name: 'Aarnav Suwal',
-    role: 'Chief Technology Officer',
-    imgSrc: '/Staff_Photos/Staff photos/Aarnav.jpeg',
-    photoPosition: 'center 30%'
-  },
-  {
-    name: 'Candace Pun',
-    role: 'Head of Outreach',
-    imgSrc: '/Staff_Photos/Staff photos/Candace.png',
-    photoPosition: 'center 15%'
-  },
-];
-
-const generalTeam = [
-  {
-    name: 'Srikar Reddy',
-    role: 'Content Team',
-    imgSrc: '/Staff_Photos/Staff photos/Srikar.png'
-  },
-  {
-    name: 'Aryan Adappa',
-    role: 'Content Team',
-    imgSrc: '/Staff_Photos/Staff photos/aryanadappa.png'
-  },
-  {
-    name: 'Vedanth Reddyvari',
-    role: 'Content Team',
-    imgSrc: '/Staff_Photos/Staff photos/Vedanth.png'
-  },
-  {
-    name: 'Donnelly Qin',
-    role: 'Content Team',
-    imgSrc: '/Staff_Photos/Staff photos/Donelly.png'
-  },
-  {
-    name: 'Justin Yuan',
-    role: 'Content Team',
-    imgSrc: '/Staff_Photos/Staff photos/justinYuan.png'
-  },
-  {
-    name: 'Eric Liu',
-    role: 'Content Team',
-    imgSrc: '/Staff_Photos/Staff photos/EricLiu.png'
-  },
-  {
-    name: 'Manasvi Nalasani',
-    role: 'Content Team',
-    imgSrc: '/Staff_Photos/Staff photos/Manasvi.png'
-  },
-  {
-    name: 'Malachi Dawson',
-    role: 'Content Team',
-    imgSrc: '/Staff_Photos/Staff photos/Malachi.png'
-  },
-  {
-    name: 'Siddanth Venkatesan',
-    role: 'Content Team',
-    imgSrc: '/Staff_Photos/Staff photos/sid_venk.png'
-  },
-  {
-    name: 'Ken Zeng',
-    role: 'Content Team',
-    imgSrc: '/Staff_Photos/Staff photos/Ken.png'
-  },
-  {
-    name: 'Nikoloz Tkebuchava',
-    role: 'Content Team',
-    imgSrc: '/Staff_Photos/Staff photos/Nikolez.png'
-  },
-  {
-    name: 'Arnav Dusad',
-    role: 'Outreach Team',
-    imgSrc: '/Staff_Photos/Staff photos/Arnav_dusad.png',
-    photoPosition: 'center top'
-  },
-  {
-    name: 'Yogan Mahesh',
-    role: 'Outreach Team',
-    imgSrc: '/Staff_Photos/Staff photos/Yogan.png'
-  },
-  {
-    name: 'Max Sun',
-    role: 'Outreach Team',
-    imgSrc: '/Staff_Photos/Staff photos/max.png'
-  },
-  {
-    name: 'Kiaan Saraiya',
-    role: 'Outreach Team',
-    imgSrc: '/Staff_Photos/Staff photos/kiaan-saraiya.jpg'
-  },
-  {
-    name: 'Jason Yan',
-    role: 'Outreach Team',
-    imgSrc: '/Staff_Photos/Staff photos/JasonYan.png'
-  },
-  {
-    name: 'Dipisha Subedi',
-    role: 'Technology Team',
-    imgSrc: '/Staff_Photos/Staff photos/Dipisha.jpg'
-  },
-  {
-    name: 'Eli Feldman',
-    role: 'Technology Team',
-    imgSrc: '/Staff_Photos/Staff photos/Eli.png'
-  },
-  {
-    name: 'Sarah Park',
-    role: 'Technology Team',
-    imgSrc: '/Staff_Photos/Staff photos/sarah-park.jpg'
-  },
-  {
-    name: 'Deepak Praveen Kumar',
-    role: 'India Branch Head',
-    imgSrc: '/Staff_Photos/Staff photos/DeepakPraveenKumar.png'
-  },
-];
-
-const advisoryBoard = [
-  {
-    name: 'Ethan Guo',
-    role: 'Advisory Board',
-    imgSrc: '/Staff_Photos/Staff photos/Ethan.png'
-  },
-];
+const groups = [
+  { name: "Content", blurb: "Write and review our exams, challenges and study materials." },
+  { name: "Outreach", blurb: "Grow our community and spread the word." },
+  { name: "Technology", blurb: "Build and maintain our website." },
+  { name: "India Branch Head", label: "Regional", blurb: "Lead Mitosisphere's work in India." },
+].map((g) => ({ ...g, members: generalTeam.filter((m) => m.role === g.name) }));
 ---
 
-<Layout title="Our Team - Mitosisphere">
-  <div class="border-b border-gray-700" style="background-color: var(--color-bg);">
-    <Container class="text-center pt-24 pb-16 md:pt-32 md:pb-20">
-      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-50">
-        Our Team
-      </h1>
-      <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-400 mt-6">
-        Meet the <span style="color: var(--color-logo-purple);">people</span> behind this organization.
-      </p>
+<Layout title="Our Team" description="Meet the students behind Mitosisphere.">
+  <PageHeader
+    eyebrow="Our team"
+    description="The writers, organizers and builders behind Mitosisphere."
+  >
+    Meet the <span class="accent-italic">people</span> behind the papers.
+  </PageHeader>
+
+  <!-- Leadership -->
+  <section class="py-20 md:py-24">
+    <Container>
+      <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_2fr]">
+        <div>
+          <p class="eyebrow">Leadership</p>
+          <h2 class="font-display mt-4 text-4xl font-medium">Co-Presidents</h2>
+          <p class="mt-4 text-ink-muted">Leading Mitosisphere's mission to make advanced biology accessible to students everywhere.</p>
+        </div>
+        <div class="grid max-w-2xl grid-cols-2 gap-5 md:gap-8">
+          {leadershipTeam.map((m) => <TeamMember {...m} size="lg" />)}
+        </div>
+      </div>
     </Container>
-  </div>
+  </section>
 
-  <main>
-    <section class="py-16 md:py-24" style="background-color: var(--color-card-bg);">
-      <Container>
-        <div class="text-center">
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mt-4 text-gray-50">Leadership Team</h2>
+  <!-- Section leads -->
+  <section class="border-y border-line bg-white py-20 md:py-24">
+    <Container>
+      <div class="mx-auto max-w-6xl">
+        <p class="eyebrow">Section leads</p>
+        <h2 class="font-display mt-4 text-4xl font-medium">Heads of each team</h2>
+        <div class="mt-10 grid max-w-4xl grid-cols-2 gap-5 md:grid-cols-3 md:gap-8">
+          {sectionLeads.map((m) => <TeamMember {...m} />)}
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto mt-12">
-          {leadershipTeam.map(member => <TeamMember {...member} />)}
-        </div>
-      </Container>
-    </section>
+      </div>
+    </Container>
+  </section>
 
-    <section class="py-16 md:py-24 border-y border-gray-700" style="background-color: var(--color-bg);">
-      <Container>
-        <div class="text-center">
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mt-4 text-gray-50">Section Leads</h2>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto mt-12">
-          {sectionLeads.map(member => <TeamMember {...member} />)}
-        </div>
-      </Container>
-    </section>
+  <!-- Teams -->
+  <section class="py-20 md:py-24">
+    <Container>
+      <div class="mx-auto max-w-6xl space-y-20">
+        {groups.filter((g) => g.members.length).map((g) => (
+          <div>
+            <div class="flex flex-col gap-2 border-b border-line pb-5 md:flex-row md:items-end md:justify-between">
+              <div>
+                <h2 class="font-display text-3xl font-medium">{g.label ?? `${g.name} team`}</h2>
+                <p class="mt-1 text-ink-muted">{g.blurb}</p>
+              </div>
+              <span class="text-sm text-ink-muted">{g.members.length} {g.members.length === 1 ? "member" : "members"}</span>
+            </div>
+            <div class="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              {g.members.map((m) => <TeamMember {...m} size="sm" hideRole={!g.label} />)}
+            </div>
+          </div>
+        ))}
 
-    <section class="py-16 md:py-24" style="background-color: var(--color-card-bg);">
-      <Container>
-        <div class="text-center">
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mt-4 text-gray-50">Team Members</h2>
+        <div>
+          <div class="border-b border-line pb-5">
+            <h2 class="font-display text-3xl font-medium">Advisory board</h2>
+            <p class="mt-1 text-ink-muted">Advisors who help guide the organization.</p>
+          </div>
+          <div class="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            {advisoryBoard.map((m) => <TeamMember {...m} size="sm" hideRole />)}
+          </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-10 max-w-6xl mx-auto mt-12">
-          {generalTeam.map(member => <TeamMember {...member} />)}
-        </div>
-      </Container>
-    </section>
+      </div>
+    </Container>
+  </section>
 
-    <section class="py-16 md:py-24 border-t border-gray-700" style="background-color: var(--color-bg);">
-      <Container>
-        <div class="text-center">
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight mt-4 text-gray-50">Advisory Board</h2>
+  <!-- Join -->
+  <section class="pb-24 md:pb-32">
+    <Container>
+      <div class="mx-auto max-w-6xl rounded-3xl bg-brand-700 px-8 py-14 md:px-14">
+        <div class="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 class="font-display text-3xl md:text-4xl font-medium text-white">Want to see your name here?</h2>
+            <p class="mt-3 max-w-lg text-white/80">We're recruiting question writers, organizers and especially outreach team members.</p>
+          </div>
+          <a href={links.staffApplication} target="_blank" rel="noopener" class="btn btn-light shrink-0">
+            <Icon name="uil:file-alt" class="h-5 w-5" /> Apply to join
+          </a>
         </div>
-        <div class="grid grid-cols-1 gap-8 max-w-xs mx-auto mt-12">
-          {advisoryBoard.map(member => <TeamMember {...member} />)}
-        </div>
-      </Container>
-    </section>
-  </main>
+      </div>
+    </Container>
+  </section>
 </Layout>

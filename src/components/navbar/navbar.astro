@@ -2,84 +2,60 @@
 import Container from "@components/container.astro";
 import { Astronav, MenuItems, MenuIcon } from "astro-navbar";
 import { Icon } from "astro-icon/components";
-
-const instagramUrl = "https://www.instagram.com/mitosisphere/";
+import { links } from "@utils/site";
 
 const menuitems = [
-  {
-    title: "Home",
-    path: "/",
-  },
-  {
-    title: "Initiatives",
-    path: "/initiatives",
-  },
-  {
-    title: "Competitions",
-    path: "/competitions",
-  },
-
-  {
-    title: "Archives",
-    path: "/archives",
-  },
-  {
-    title: "Team",
-    path: "/team",
-  },
-  {
-    title: "Contact",
-    path: "/contact",
-  },
+  { title: "Programs", path: "/initiatives" },
+  { title: "Competitions", path: "/competitions" },
+  { title: "Archives", path: "/archives" },
+  { title: "Resources", path: "/resources" },
+  { title: "Team", path: "/team" },
+  { title: "Contact", path: "/contact" },
 ];
----
-<style>
-  :root {
-    --color-logo-text: #6A6AD4;
-    --color-heading: #F9FAFB;
-    --color-body: #9CA3AF;
-    --color-border: #374151;
-    --color-bg-hover: #374151;
-  }
-</style>
 
-<header id="navbar" class="sticky top-0 z-50 w-full bg-gray-900/80 backdrop-blur-lg border-b border-gray-700">
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header id="site-nav" class="sticky top-0 z-50 w-full border-b border-transparent bg-white/85 backdrop-blur-xl transition-[border-color,box-shadow] duration-300">
   <Container>
-    <div class="flex flex-col lg:flex-row justify-between items-center py-3">
+    <div class="flex flex-col lg:flex-row justify-between items-center py-3.5">
       <Astronav>
         <div class="flex w-full lg:w-auto items-center justify-between">
-          <a href="/" class="text-lg flex items-center">
-            <img src="/logo.png" class="h-10 w-10 mr-3 rounded-md" alt="Mitosisphere Logo" />
-            <span class="font-bold text-lg text-gray-100">
-              Mitosisphere
-            </span>
+          <a href="/" class="flex items-center gap-2.5" aria-label="Mitosisphere home">
+            <img src="/logo-mark.svg" class="h-9 w-9" alt="" width="36" height="36" />
+            <span class="font-display text-xl font-semibold text-ink tracking-tight">Mitosisphere</span>
           </a>
-          <div class="flex items-center gap-4 lg:hidden">
-            <a href={instagramUrl} target="_blank" rel="noopener" aria-label="Mitosisphere on Instagram" class="text-gray-400 hover:text-gray-100 transition-colors duration-200">
-              <Icon name="uil:instagram" class="w-6 h-6" />
-            </a>
-            <MenuIcon class="w-6 h-6 text-gray-300" />
+          <div class="flex items-center gap-3 lg:hidden">
+            <MenuIcon class="w-6 h-6 text-ink" />
           </div>
         </div>
 
-        <MenuItems class="hidden w-full lg:w-auto mt-2 lg:mt-0 lg:flex absolute lg:relative top-full left-0">
-          <ul class="flex flex-col lg:flex-row lg:gap-1 bg-gray-900 lg:bg-transparent shadow-md lg:shadow-none rounded-lg p-2 lg:p-0 border border-gray-700 lg:border-none">
-            {
-              menuitems.map((item) => (
+        <MenuItems class="hidden w-full lg:w-auto mt-3 lg:mt-0 lg:flex">
+          <ul class="flex flex-col lg:flex-row lg:items-center gap-1 rounded-2xl lg:rounded-none border border-line lg:border-0 bg-white lg:bg-transparent p-2 lg:p-0 shadow-soft lg:shadow-none">
+            {menuitems.map((item) => {
+              const active = current === item.path;
+              return (
                 <li>
                   <a
                     href={item.path}
-                    id={item.path}
-                    class="navitem flex px-3 py-2 items-center text-base font-medium rounded-md text-gray-400 hover:bg-gray-800 hover:text-gray-100 transition-colors duration-200 is-active:bg-gray-800 is-active:text-[var(--color-logo-text)] is-active:font-semibold"
+                    aria-current={active ? "page" : undefined}
+                    class:list={[
+                      "flex px-3.5 py-2 rounded-lg text-[0.95rem] font-medium transition-colors duration-200",
+                      active ? "text-brand-700 font-semibold" : "text-ink-soft hover:text-ink hover:bg-black/[0.04]",
+                    ]}
                   >
-                    <span>{item.title}</span>
+                    {item.title}
                   </a>
                 </li>
-              ))
-            }
-            <li class="hidden lg:flex items-center ml-2">
-              <a href={instagramUrl} target="_blank" rel="noopener" aria-label="Mitosisphere on Instagram" class="flex p-2 rounded-md text-gray-400 hover:bg-gray-800 hover:text-gray-100 transition-colors duration-200">
+              );
+            })}
+            <li class="flex items-center gap-1 mt-2 lg:mt-0 lg:ml-3 px-1 lg:px-0">
+              <a href={links.instagram} target="_blank" rel="noopener" aria-label="Mitosisphere on Instagram" class="flex p-2 rounded-lg text-ink-muted hover:text-brand-600 hover:bg-black/[0.04] transition-colors">
                 <Icon name="uil:instagram" class="w-5 h-5" />
+              </a>
+              <a href={links.discord} target="_blank" rel="noopener" class="btn btn-primary btn-sm ml-1">
+                <Icon name="simple-icons:discord" class="w-4 h-4" />
+                Join Discord
               </a>
             </li>
           </ul>
@@ -90,21 +66,14 @@ const menuitems = [
 </header>
 
 <script>
-  function highlightActiveLink() {
-    const navitems = document.querySelectorAll(".navitem");
-    const currentPath = window.location.pathname.endsWith('/') && window.location.pathname.length > 1 ? window.location.pathname.slice(0, -1) : window.location.pathname;
-
-    navitems.forEach(navitem => {
-      const itemPathAttr = navitem.getAttribute('id');
-      const itemPath = itemPathAttr!.endsWith('/') && itemPathAttr!.length > 1 ? itemPathAttr!.slice(0, -1) : itemPathAttr;
-
-      navitem.classList.remove("is-active");
-
-      if (currentPath === itemPath) {
-        navitem.classList.add("is-active");
-      }
-    });
-  }
-
-  document.addEventListener('astro:page-load', highlightActiveLink);
+  const nav = document.getElementById("site-nav");
+  const onScroll = () => {
+    if (!nav) return;
+    const scrolled = window.scrollY > 8;
+    nav.classList.toggle("border-line", scrolled);
+    nav.classList.toggle("border-transparent", !scrolled);
+    nav.classList.toggle("shadow-soft", scrolled);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 </script>

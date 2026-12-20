@@ -1,38 +1,42 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
-import '../styles/global.css';
-
-const partners = [
-  { href: 'https://discord.gg/CUUwVAVveD', img: '/partners/bods.png', name: 'Biology Olympiad Discord Server' },
-  { href: 'https://www.sciovirtual.org/', img: '/partners/sciovirtual.png', name: 'ScioVirtual' },
-  { href: 'https://pandorax.org/', img: '/partners/pandorax.png', name: 'PandoraX' },
-];
+import PageHeader from "@components/PageHeader.astro";
+import { Icon } from "astro-icon/components";
+import { partners, links } from "@utils/site";
 ---
 
-<Layout title="Partners - Mitosisphere">
-  <div class="border-b border-gray-700" style="background-color: var(--color-bg);">
-    <Container class="text-center pt-24 pb-16 md:pt-32 md:pb-20">
-      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-50">
-        Partners
-      </h1>
-      <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-400 mt-6">
-        A special thank you to all of our partners, who have helped us impact a wider audience!
-      </p>
-    </Container>
-  </div>
+<Layout title="Partners" description="Organizations that help Mitosisphere reach more students.">
+  <PageHeader
+    eyebrow="Partners"
+    description="A special thank you to all of our partners, who have helped us reach a wider audience."
+  >
+    Better <span class="accent-italic">together.</span>
+  </PageHeader>
 
-  <main>
-    <section class="py-16 md:py-24" style="background-color: var(--color-card-bg);">
-      <Container>
-        <div class="flex flex-col items-center gap-16 md:gap-24 max-w-3xl mx-auto">
-          {partners.map(partner => (
-            <a href={partner.href} target="_blank" rel="noopener">
-              <img class="w-[600px] max-w-full" src={partner.img} alt={`${partner.name} logo`} />
-            </a>
-          ))}
-        </div>
-      </Container>
-    </section>
-  </main>
+  <section class="py-20 md:py-24">
+    <Container>
+      <div class="mx-auto grid max-w-5xl gap-5 md:grid-cols-3">
+        {partners.map((p) => (
+          <a href={p.href} target="_blank" rel="noopener" class="panel panel-hover group flex flex-col p-8">
+            <div class="flex h-28 items-center justify-center">
+              <img src={p.img} alt={`${p.name} logo`} class="max-h-16 w-auto max-w-full mix-blend-multiply" loading="lazy" />
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-line pt-5">
+              <p class="font-semibold text-ink">{p.name}</p>
+              <Icon name="uil:external-link-alt" class="h-5 w-5 text-ink-muted transition-colors group-hover:text-brand-600" />
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="mx-auto mt-16 max-w-2xl text-center">
+        <h2 class="font-display text-3xl font-medium">Interested in partnering?</h2>
+        <p class="mt-3 text-ink-muted">If your organization shares our mission, get in touch and let's talk.</p>
+        <a href={`mailto:${links.email}`} class="btn btn-primary mt-7">
+          <Icon name="uil:envelope" class="h-5 w-5" /> {links.email}
+        </a>
+      </div>
+    </Container>
+  </section>
 </Layout>

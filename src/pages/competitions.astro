@@ -1,137 +1,149 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Link from "@components/ui/link.astro";
-import { Icon } from "astro-icon/components";
 import Container from "@components/container.astro";
+import PageHeader from "@components/PageHeader.astro";
 import Sectionhead from "@components/sectionhead.astro";
-import '../styles/global.css';
+import { Icon } from "astro-icon/components";
+import { currentExam, links } from "@utils/site";
 
+const rounds = [
+  {
+    tag: "Round 1 · Opens",
+    formula: "p + q = 1",
+    mirrors: "USABO Open Exam",
+    body: "The first round of our competition, mirroring the difficulty of the USABO Open exam.",
+    facts: [
+      ["Questions", "50 multiple choice"],
+      ["Time", "50 minutes"],
+      ["Choices", "5 per question"],
+    ],
+    aqua: false,
+  },
+  {
+    tag: "Round 2 · Semifinal",
+    formula: "(p + q)<sup>2</sup> = 1",
+    mirrors: "USABO Semifinal Exam",
+    body: "The second round corresponds to the USABO Semifinal exam, with a longer, deeper paper.",
+    facts: [
+      ["Questions", "100 total"],
+      ["Time", "120 minutes"],
+      ["Mix", "65 MCQ + 35 multiple T/F"],
+    ],
+    aqua: true,
+  },
+];
+
+const steps = [
+  { icon: "uil:edit", title: "Register", body: "Sign up with the registration form. It only takes a minute." },
+  { icon: "uil:file-info-alt", title: "Read the rules", body: "Exams are online and open all day. Read the official rules before you start." },
+  { icon: "uil:clock-eight", title: "Take the exam", body: "Sit the exam on test day, any time within the window." },
+  { icon: "uil:award", title: "Get results", body: "Top performers receive prizes and certificates. Past papers go into our archive." },
+];
 ---
 
-<Layout title="Mitosisphere - Competitions">
-  <script is:inline id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<Layout title="Competitions" description="The p+q=1 and (p+q)²=1 exams mirror the USABO Open and Semifinal, for high school students worldwide.">
+  <PageHeader
+    eyebrow="Competitions"
+    description="Two annual exams analogous to the USABO Open and Semifinal, open to high school students around the world."
+  >
+    Test yourself <span class="accent-italic">before</span> test day.
+  </PageHeader>
 
-  <div class="border-b border-gray-700" style="background-color: var(--color-bg);">
-    <Container class="text-center pt-24 pb-16 md:pt-32 md:pb-20">
-      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-50">
-        Our Competitions
-      </h1>
-      <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-400 mt-6">
-        We run two annual competitions analogous to the USABO Open and Semifinal exams, and registration for our Winter p+q=1 Opens Exam is open now.
-      </p>
+  <!-- Featured exam -->
+  <section class="py-20 md:py-24">
+    <Container>
+      <div class="reveal panel mx-auto grid max-w-6xl overflow-hidden lg:grid-cols-[1.25fr_1fr]">
+        <div class="p-8 md:p-12">
+          <span class="pill">{currentExam.status}</span>
+          <h2 class="font-display mt-5 text-4xl md:text-5xl font-medium leading-tight">{currentExam.name}</h2>
+          <p class="mt-5 text-lg text-ink-muted">{currentExam.summary}</p>
+          <div class="mt-9 flex flex-col sm:flex-row gap-3">
+            <a href={currentExam.registerUrl} target="_blank" rel="noopener" class="btn btn-primary">
+              Register now <Icon name="uil:arrow-right" class="h-5 w-5" />
+            </a>
+            <a href={links.rules} target="_blank" rel="noopener" class="btn btn-secondary">
+              <Icon name="uil:file-alt" class="h-5 w-5" /> Read the rules
+            </a>
+          </div>
+        </div>
+        <dl class="grid grid-cols-2 border-t border-line bg-[#FAFAFB] lg:border-l lg:border-t-0">
+          {currentExam.facts.map((f, i) => (
+            <div class:list={["p-7 md:p-9", i % 2 === 1 && "border-l border-line", i >= 2 && "border-t border-line"]}>
+              <dt class="text-sm font-medium lowercase text-brand-600">{f.label}</dt>
+              <dd class="font-display mt-2 text-2xl font-medium text-ink">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </Container>
-  </div>
+  </section>
 
-  <main>
-    <section class="py-16 md:py-24" style="background-color: var(--color-card-bg);">
-      <Container>
-        <div class="max-w-4xl mx-auto text-center">
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-50">
-            Winter p+q=1 Opens Exam
-          </h2>
-          <p class="text-sm font-semibold tracking-wider mt-3" style="color: var(--color-logo-blue);">
-            Registration open now!
-          </p>
-          <p class="mt-4 text-lg text-gray-400 leading-relaxed max-w-2xl mx-auto">
-            A 50-question multiple-choice exam, similar in difficulty and structure to the USABO Open
-            Exam. Testing window TBD. $100 in prizes and certificates for the top performers!
-          </p>
+  <!-- Rounds -->
+  <section class="bg-white border-y border-line py-24 md:py-28">
+    <Container>
+      <Sectionhead eyebrow="The p+q series">
+        <Fragment slot="title">Two rounds, built to <span class="accent-italic">match the USABO.</span></Fragment>
+        <Fragment slot="desc">Our two-round system is designed to challenge students and prepare them for national-level biology competitions.</Fragment>
+      </Sectionhead>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10 max-w-2xl mx-auto">
-            <div class="card p-6 text-center">
-              <Icon name="uil:file-question-alt" class="w-8 h-8 mx-auto mb-3" style="color: var(--color-logo-blue);" />
-              <p class="text-2xl font-extrabold text-gray-50">50 MCQs</p>
-              <p class="text-gray-400 mt-1 text-sm">USABO Open format</p>
-            </div>
-            <div class="card p-6 text-center">
-              <Icon name="uil:calendar-alt" class="w-8 h-8 mx-auto mb-3" style="color: var(--color-logo-purple);" />
-              <p class="text-2xl font-extrabold text-gray-50">TBD</p>
-            </div>
+      <div class="mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-2">
+        {rounds.map((r, i) => (
+          <div class="reveal panel p-8 md:p-10" style={`transition-delay:${i * 80}ms`}>
+            <span class:list={["pill", r.aqua && "aqua"]}>{r.tag}</span>
+            <p class="font-display mt-6 text-4xl md:text-5xl italic text-ink" set:html={r.formula} />
+            <p class="mt-2 text-sm font-medium text-ink-muted">Mirrors the {r.mirrors}</p>
+            <p class="mt-5 text-ink-soft">{r.body}</p>
+            <dl class="mt-7 divide-y divide-line border-t border-line">
+              {r.facts.map(([k, v]) => (
+                <div class="flex justify-between py-3 text-[0.95rem]">
+                  <dt class="text-ink-muted">{k}</dt>
+                  <dd class="font-semibold text-ink">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
+        ))}
+      </div>
+    </Container>
+  </section>
 
-          <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="https://docs.google.com/forms/d/e/1FAIpQLSfvz0A6KJ-w-PZnE0HFdQbkCSOZcAdx2VlmRnZpPiJSIZNUOw/viewform?usp=header"
-              target="_blank"
-              class:list={["inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg shadow-sm hero-button"]}
-              rel="noopener">
-              Register Now
-            </Link>
-            <Link
-              href="/rules.pdf"
-              target="_blank"
-              class:list={["inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg shadow-sm hero-secondary-button"]}
-              rel="noopener">
-              <Icon name="uil:file-alt" class="w-5 h-5 mr-2" />
-              Read the Rules
-            </Link>
-          </div>
+  <!-- How it works -->
+  <section class="py-24 md:py-28">
+    <Container>
+      <Sectionhead eyebrow="How it works">
+        <Fragment slot="title">From sign-up to <span class="accent-italic">certificate.</span></Fragment>
+      </Sectionhead>
+      <ol class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s, i) => (
+          <li class="reveal panel p-7" style={`transition-delay:${i * 70}ms`}>
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-lg font-semibold">{s.title}</h3>
+              <span class="icon-chip"><Icon name={s.icon} class="h-6 w-6" /></span>
+            </div>
+            <p class="mt-2 text-[0.95rem] text-ink-muted">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </section>
+
+  <!-- Updates + archive -->
+  <section class="pb-24 md:pb-32">
+    <Container>
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="panel flex flex-col p-8 md:p-10">
+          <span class="icon-chip"><Icon name="uil:bell" class="h-6 w-6" /></span>
+          <h3 class="font-display mt-6 text-2xl font-medium">Never miss an exam</h3>
+          <p class="mt-3 text-ink-muted">Get an email when registration opens for our next competition.</p>
+          <a href={links.updatesSignup} target="_blank" rel="noopener" class="text-link mt-auto pt-7">Sign up for updates <Icon name="uil:arrow-right" class="h-5 w-5" /></a>
         </div>
-      </Container>
-    </section>
-
-    <section class="py-16 md:py-24 border-t border-gray-700" style="background-color: var(--color-bg);">
-      <Container>
-        <div class="max-w-4xl mx-auto text-center">
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-50">
-            Rules &amp; Information
-          </h2>
-          <p class="mt-6 text-lg text-gray-400 leading-relaxed">
-            Open to high school students globally, our exams will take place online. They will be available to take all day. Explore the complete guidelines in our official rules document!
-          </p>
-          <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-             <Link
-              href="https://forms.gle/7oaq31kiAhSstxwY6"
-              target="_blank"
-              class:list={["inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg shadow-sm hero-button"]}
-              rel="noopener">
-              Sign Up for Updates
-            </Link>
-            <Link
-              href="/rules.pdf"
-              target="_blank"
-              class:list={["inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg shadow-sm !bg-gray-700 !text-gray-200 border !border-gray-600 hover:!bg-gray-600 hover:!border-gray-500 transition-colors"]}
-              rel="noopener">
-              Read the Rules
-            </Link>
-          </div>
+        <div class="panel flex flex-col p-8 md:p-10">
+          <span class="icon-chip aqua"><Icon name="uil:archive" class="h-6 w-6" /></span>
+          <h3 class="font-display mt-6 text-2xl font-medium">Practice with past papers</h3>
+          <p class="mt-3 text-ink-muted">Every past p+q exam and monthly challenge, with full solutions.</p>
+          <a href="/archives" class="text-link mt-auto pt-7">Browse the archive <Icon name="uil:arrow-right" class="h-5 w-5" /></a>
         </div>
-      </Container>
-    </section>
-
-    <section class="py-16 md:py-24 border-t border-gray-700" style="background-color: var(--color-card-bg);">
-      <Container>
-        <Sectionhead>
-          <Fragment slot="title">Competition Rounds</Fragment>
-          <Fragment slot="desc">Our two-round system is designed to challenge and prepare students for national-level biology competitions.</Fragment>
-        </Sectionhead>
-
-        <div class="mt-12 grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          <div class="card p-8 text-left">
-            <div class="flex items-center gap-4 mb-4">
-              <Icon name="uil:file-alt" class="w-8 h-8 flex-shrink-0" style="color: var(--color-logo-blue);" />
-              <h3 class="text-2xl md:text-3xl font-bold text-gray-100">
-                \(p+q = 1\)
-              </h3>
-            </div>
-            <p class="text-gray-400 leading-relaxed">
-              This is the first round of our competition, mirroring the difficulty of the USABO Open exam. The test consists of 50 multiple-choice questions to be completed in 50 minutes, with 5 choices per question.
-            </p>
-          </div>
-
-          <div class="card p-8 text-left">
-            <div class="flex items-center gap-4 mb-4">
-              <Icon name="uil:file-check-alt" class="w-8 h-8 flex-shrink-0" style="color: var(--color-logo-purple);" />
-              <h3 class="text-2xl md:text-3xl font-bold text-gray-100">
-                \((p+q)^2=1\)
-              </h3>
-            </div>
-            <p class="text-gray-400 leading-relaxed">
-              This second round corresponds to the USABO Semifinals exam. The test consists of 100 questions in 120 minutes, featuring 65 multiple-choice and 35 multiple-true/false questions.
-            </p>
-          </div>
-        </div>
-      </Container>
-    </section>
-  </main>
+      </div>
+    </Container>
+  </section>
 </Layout>
