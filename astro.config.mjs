@@ -9,6 +9,7 @@ export default defineConfig({
   site: "https://mitosisphere.org",
   redirects: {
     "/testimonials": "/#testimonials",
+    "/initiatives": "/resources",
   },
   integrations: [tailwind(), mdx(), sitemap(), icon()],
 });

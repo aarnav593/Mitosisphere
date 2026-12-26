@@ -6,30 +6,50 @@ import Sectionhead from "@components/sectionhead.astro";
 import { Icon } from "astro-icon/components";
 import { currentExam, links } from "@utils/site";
 
-const rounds = [
+const competitions = [
   {
     tag: "Round 1 · Opens",
     formula: "p + q = 1",
-    mirrors: "USABO Open Exam",
+    subtitle: "Mirrors the USABO Open Exam",
     body: "The first round of our competition, mirroring the difficulty of the USABO Open exam.",
     facts: [
       ["Questions", "50 multiple choice"],
       ["Time", "50 minutes"],
       ["Choices", "5 per question"],
     ],
-    aqua: false,
   },
   {
     tag: "Round 2 · Semifinal",
     formula: "(p + q)<sup>2</sup> = 1",
-    mirrors: "USABO Semifinal Exam",
+    subtitle: "Mirrors the USABO Semifinal Exam",
     body: "The second round corresponds to the USABO Semifinal exam, with a longer, deeper paper.",
     facts: [
       ["Questions", "100 total"],
       ["Time", "120 minutes"],
       ["Mix", "65 MCQ + 35 multiple T/F"],
     ],
-    aqua: true,
+  },
+  {
+    tag: "Year-round",
+    title: "Monthly Challenges",
+    subtitle: "Practice between seasons",
+    body: "A fresh problem set every month at varied difficulty levels, with community discussion.",
+    facts: [
+      ["Released", "Every month"],
+      ["Solutions", "Full, detailed"],
+      ["Past sets", "View archive", "/archives#monthly"],
+    ],
+  },
+  {
+    tag: "Science Bowl format",
+    title: "BioBowl",
+    subtitle: "Rapid-fire biology questions",
+    body: "Fast-paced biology packets, played in the style of Science Bowl.",
+    facts: [
+      ["Questions", "Rapid-fire"],
+      ["Format", "Science Bowl"],
+      ["Packets", "View archive", "/archives#biobowl"],
+    ],
   },
 ];
 
@@ -44,9 +64,8 @@ const steps = [
 <Layout title="Competitions" description="The p+q=1 and (p+q)²=1 exams mirror the USABO Open and Semifinal, for high school students worldwide.">
   <PageHeader
     eyebrow="Competitions"
-    description="Two annual exams analogous to the USABO Open and Semifinal, open to high school students around the world."
   >
-    Test yourself <span class="accent-italic">before</span> test day.
+    Be prepared <span class="accent-italic">come test day.</span>
   </PageHeader>
 
   <!-- Featured exam -->
@@ -68,9 +87,9 @@ const steps = [
         </div>
         <dl class="grid grid-cols-2 border-t border-line bg-[#FAFAFB] lg:border-l lg:border-t-0">
           {currentExam.facts.map((f, i) => (
-            <div class:list={["p-7 md:p-9", i % 2 === 1 && "border-l border-line", i >= 2 && "border-t border-line"]}>
-              <dt class="text-sm font-medium lowercase text-brand-600">{f.label}</dt>
-              <dd class="font-display mt-2 text-2xl font-medium text-ink">{f.value}</dd>
+            <div class:list={["p-6 md:p-9", i % 2 === 1 && "border-l border-line", i >= 2 && "border-t border-line"]}>
+              <dt class="text-base font-medium text-brand-600">{f.label}</dt>
+              <dd class="font-display mt-2 text-[1.7rem] md:text-3xl font-medium leading-snug text-ink">{f.value}</dd>
             </div>
           ))}
         </dl>
@@ -78,26 +97,31 @@ const steps = [
     </Container>
   </section>
 
-  <!-- Rounds -->
+  <!-- All competitions -->
   <section class="bg-white border-y border-line py-24 md:py-28">
     <Container>
-      <Sectionhead eyebrow="The p+q series">
-        <Fragment slot="title">Two rounds, built to <span class="accent-italic">match the USABO.</span></Fragment>
-        <Fragment slot="desc">Our two-round system is designed to challenge students and prepare them for national-level biology competitions.</Fragment>
+      <Sectionhead>
+        <Fragment slot="title">Our <span class="accent-italic">competitions</span></Fragment>
       </Sectionhead>
 
-      <div class="mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-2">
-        {rounds.map((r, i) => (
-          <div class="reveal panel p-8 md:p-10" style={`transition-delay:${i * 80}ms`}>
-            <span class:list={["pill", r.aqua && "aqua"]}>{r.tag}</span>
-            <p class="font-display mt-6 text-4xl md:text-5xl italic text-ink" set:html={r.formula} />
-            <p class="mt-2 text-sm font-medium text-ink-muted">Mirrors the {r.mirrors}</p>
-            <p class="mt-5 text-ink-soft">{r.body}</p>
-            <dl class="mt-7 divide-y divide-line border-t border-line">
-              {r.facts.map(([k, v]) => (
-                <div class="flex justify-between py-3 text-[0.95rem]">
+      <div class="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {competitions.map((c, i) => (
+          <div class="reveal panel flex flex-col p-8 xl:p-6" style={`transition-delay:${i * 80}ms`}>
+            <span class="pill">{c.tag}</span>
+            <div class="mt-5 flex min-h-[3.5rem] items-center">
+              {c.formula ? (
+                <h3 class="font-display text-4xl italic text-ink" set:html={c.formula} />
+              ) : (
+                <h3 class="font-display text-[1.7rem] font-medium leading-tight text-ink">{c.title}</h3>
+              )}
+            </div>
+            <p class="mt-2 text-sm font-medium text-ink-muted">{c.subtitle}</p>
+            <p class="mt-5 mb-7 text-ink-soft">{c.body}</p>
+            <dl class="mt-auto divide-y divide-line border-t border-line">
+              {c.facts.map(([k, v, href]) => (
+                <div class="flex justify-between gap-3 py-3 text-[0.95rem]">
                   <dt class="text-ink-muted">{k}</dt>
-                  <dd class="font-semibold text-ink">{v}</dd>
+                  <dd class="text-right font-semibold text-ink">{href ? <a href={href} class="text-link">{v}</a> : v}</dd>
                 </div>
               ))}
             </dl>

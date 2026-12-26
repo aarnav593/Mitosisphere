@@ -5,14 +5,12 @@ import Sectionhead from "@components/sectionhead.astro";
 import HeroVisual from "@components/HeroVisual.astro";
 import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
-import { currentExam, links, programs, stats, testimonials, partners } from "@utils/site";
+import { links, programs, testimonials, partners } from "@utils/site";
 import { allMembers, staffPhoto } from "@utils/team";
 
 const [featured, ...otherTestimonials] = testimonials;
-const featuredPhoto = staffPhoto(featured.photo);
 
-const previewMembers = allMembers.filter((m) => staffPhoto(m.photo)).slice(0, 7);
-const extraCount = allMembers.length - previewMembers.length;
+const previewMembers = allMembers.filter((m) => staffPhoto(m.photo)).slice(0, 4);
 
 const initials = (name: string) =>
   name.split(" ").map((w) => w[0]).slice(0, 2).join("");
@@ -21,32 +19,24 @@ const initials = (name: string) =>
 <Layout title="Advanced Biology Made Accessible">
   <!-- ================= HERO ================= -->
   <section class="relative overflow-hidden">
-    <Container class="relative grid items-center gap-12 pt-14 pb-20 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-28">
+    <Container class="relative grid items-center gap-12 pt-14 pb-4 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-0">
       <div>
         <h1 class="font-display text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem] font-medium">
-          Advanced biology, made <span class="accent-italic">accessible.</span>
+          Advanced biology made <span class="accent-italic">accessible.</span>
         </h1>
 
         <p class="mt-6 max-w-xl text-lg md:text-xl text-ink-muted">
-          Mitosisphere creates USABO-style exams, a 200-page study guide, monthly problem sets and one-on-one mentorship for students preparing for biology olympiads.
+          Mitosisphere is a fully student-led nonprofit dedicated to making advanced biology more captivating and accessible to students worldwide.
         </p>
-
-        <div class="mt-9 flex flex-col sm:flex-row gap-3">
-          <a href={currentExam.registerUrl} target="_blank" rel="noopener" class="btn btn-primary">
-            Register for p+q=1
-            <Icon name="uil:arrow-right" class="h-5 w-5" />
-          </a>
-          <a href="/initiatives" class="btn btn-secondary">Explore our programs</a>
-        </div>
 
         <div class="mt-10 flex items-center gap-4">
           <div class="flex shrink-0 -space-x-2.5">
-            {previewMembers.slice(0, 4).map((m) => (
+            {previewMembers.map((m) => (
               <Image src={staffPhoto(m.photo)!} alt="" width={80} height={80} format="webp" class="h-9 w-9 rounded-full object-cover ring-2 ring-paper" style={m.photoPosition ? `object-position:${m.photoPosition}` : undefined} />
             ))}
           </div>
           <p class="text-sm text-ink-muted">
-            Written by a team of <span class="font-semibold text-ink">25+</span> olympiad students, finalists and medalists
+            Led by a team of <span class="font-semibold text-ink">25</span> students dedicated to making quality educational material.
           </p>
         </div>
       </div>
@@ -55,34 +45,14 @@ const initials = (name: string) =>
     </Container>
   </section>
 
-  <!-- ================= STATS ================= -->
-  <section class="border-y border-line bg-white">
-    <Container>
-      <dl class="grid grid-cols-2 lg:grid-cols-4">
-        {stats.map((s, i) => (
-          <div class:list={[
-            "px-2 py-10 md:py-12 text-center lg:text-left lg:px-8",
-            i % 2 === 1 && "border-l border-line",
-            i >= 2 && "border-t border-line lg:border-t-0",
-            i === 2 && "lg:border-l",
-          ]}>
-            <dt class="sr-only">{s.label}</dt>
-            <dd class="font-display text-4xl md:text-5xl font-medium text-ink">{s.value}</dd>
-            <dd class="mt-2 text-sm md:text-[0.95rem] text-ink-muted">{s.label}</dd>
-          </div>
-        ))}
-      </dl>
-    </Container>
-  </section>
-
   <!-- ================= PROGRAMS ================= -->
-  <section class="py-24 md:py-32">
+  <section class="pt-16 pb-24 md:pb-32">
     <Container>
       <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <Sectionhead eyebrow="What we do" align="left">
           <Fragment slot="title">Everything you need, from your first textbook to the <span class="accent-italic">national finals.</span></Fragment>
         </Sectionhead>
-        <a href="/initiatives" class="text-link shrink-0">All programs <Icon name="uil:arrow-right" class="h-5 w-5" /></a>
+        <a href="/resources" class="text-link shrink-0">All resources <Icon name="uil:arrow-right" class="h-5 w-5" /></a>
       </div>
 
       <div class="mt-14 grid gap-5 md:grid-cols-2">
@@ -105,45 +75,8 @@ const initials = (name: string) =>
     </Container>
   </section>
 
-  <!-- ================= COMPETITION PATH ================= -->
-  <section class="border-y border-line bg-white py-24 md:py-32">
-    <Container>
-      <Sectionhead eyebrow="Our competitions">
-        <Fragment slot="title">Practice the USABO, <span class="accent-italic">round for round.</span></Fragment>
-        <Fragment slot="desc">Two annual exams that match the format and difficulty of the real thing, so test day feels familiar.</Fragment>
-      </Sectionhead>
-
-      <div class="mt-16 grid items-stretch gap-5 lg:grid-cols-[1fr_auto_1fr_1fr]">
-        <div class="reveal panel p-8" style="background:var(--paper)">
-          <span class="pill">Round 1 &middot; Opens</span>
-          <p class="font-display mt-6 text-4xl italic text-ink">p + q = 1</p>
-          <p class="mt-4 text-ink-muted">Mirrors the USABO Open Exam: 50 multiple-choice questions in 50 minutes, 5 choices each.</p>
-        </div>
-        <div class="hidden lg:flex items-center text-ink-muted/50" aria-hidden="true"><Icon name="uil:arrow-right" class="h-8 w-8" /></div>
-        <div class="reveal panel p-8" style="transition-delay:80ms;background:var(--paper)">
-          <span class="pill aqua">Round 2 &middot; Semifinal</span>
-          <p class="font-display mt-6 text-4xl italic text-ink">(p + q)<sup class="text-2xl">2</sup> = 1</p>
-          <p class="mt-4 text-ink-muted">Mirrors the USABO Semifinal: 100 questions in 120 minutes, 65 multiple-choice and 35 multiple true/false.</p>
-        </div>
-        <div class="reveal lg:ml-6 rounded-2xl bg-brand-700 p-8 text-white" style="transition-delay:160ms">
-          <span class="pill" style="color:rgba(255,255,255,0.75)">Now open</span>
-          <p class="font-display mt-6 text-3xl font-medium leading-tight text-white">{currentExam.name}</p>
-          <p class="mt-3 text-white/80">{currentExam.date}. $100 in prizes and certificates for the top performers.</p>
-          <div class="mt-7 flex flex-wrap gap-2.5">
-            <a href={currentExam.registerUrl} target="_blank" rel="noopener" class="btn btn-light btn-sm">Register now</a>
-            <a href={links.rules} target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Read the rules</a>
-          </div>
-        </div>
-      </div>
-
-      <p class="mt-10 text-center text-ink-muted">
-        Want to practice first? <a href="/archives" class="text-link">Browse past exams and solutions <Icon name="uil:arrow-right" class="h-4 w-4" /></a>
-      </p>
-    </Container>
-  </section>
-
   <!-- ================= TESTIMONIALS ================= -->
-  <section id="testimonials" class="py-24 md:py-32 scroll-mt-20">
+  <section id="testimonials" class="pb-24 md:pb-32 scroll-mt-28">
     <Container>
       <Sectionhead eyebrow="Testimonials">
         <Fragment slot="title">Hear from <span class="accent-italic">USABO finalists</span> in our community.</Fragment>
@@ -157,8 +90,8 @@ const initials = (name: string) =>
               <p class="font-display text-xl md:text-[1.65rem] leading-relaxed text-ink">&ldquo;{featured.quote}&rdquo;</p>
             </blockquote>
             <figcaption class="mt-8 flex items-center gap-4">
-              {featuredPhoto && (
-                <Image src={featuredPhoto} alt="" width={112} height={112} format="webp" class="h-14 w-14 rounded-full object-cover ring-1 ring-line" />
+              {featured.photo && (
+                <Image src={featured.photo} alt="" width={112} height={112} format="webp" class="h-14 w-14 rounded-full object-cover ring-1 ring-line" />
               )}
               <div>
                 <p class="font-semibold text-ink">{featured.name}</p>
@@ -174,8 +107,12 @@ const initials = (name: string) =>
           <figure class="reveal panel flex flex-col p-8 md:p-10" style={`transition-delay:${i * 80}ms`}>
             <Icon name="bx:bxs-quote-alt-left" class="h-8 w-8 text-[#DCDCE3]" />
             <blockquote class="mt-4 text-ink-soft leading-relaxed">{t.quote}</blockquote>
-            <figcaption class="mt-auto flex items-center gap-3 pt-8">
-              <span class="avatar-fallback h-11 w-11 rounded-full text-sm" aria-hidden="true">{initials(t.name)}</span>
+            <figcaption class="mt-auto flex items-center gap-4 pt-8">
+              {t.photo ? (
+                <Image src={t.photo} alt="" width={112} format="webp" class="h-14 w-14 shrink-0 rounded-full object-cover object-top ring-1 ring-line" />
+              ) : (
+                <span class="avatar-fallback h-14 w-14 shrink-0 rounded-full text-sm" aria-hidden="true">{initials(t.name)}</span>
+              )}
               <div>
                 <p class="font-semibold text-ink">{t.name}</p>
                 <p class="text-sm text-brand-600 font-medium">{t.title}</p>
@@ -190,7 +127,7 @@ const initials = (name: string) =>
   <!-- ================= PARTNERS ================= -->
   <section class="border-y border-line bg-white py-14">
     <Container>
-      <p class="text-center text-sm font-medium lowercase text-ink-muted">In partnership with</p>
+      <p class="text-center text-sm font-medium text-ink-muted">In partnership with</p>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-x-14 gap-y-8">
         {partners.map((p) => (
           <a href={p.href} target="_blank" rel="noopener" class="opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0">
@@ -201,38 +138,8 @@ const initials = (name: string) =>
     </Container>
   </section>
 
-  <!-- ================= TEAM PREVIEW ================= -->
-  <section class="py-24 md:py-32">
-    <Container>
-      <div class="grid items-center gap-12 lg:grid-cols-2">
-        <div>
-          <Sectionhead eyebrow="Who we are" align="left">
-            <Fragment slot="title">Built by students who've <span class="accent-italic">sat these exams</span> themselves.</Fragment>
-            <Fragment slot="desc">Our writers, organizers and engineers include USABO finalists and IBO medalists. Every question we publish is written and reviewed by people who know what the real thing feels like.</Fragment>
-          </Sectionhead>
-          <div class="mt-9 flex flex-col sm:flex-row gap-3">
-            <a href="/team" class="btn btn-primary">Meet the team</a>
-            <a href={links.staffApplication} target="_blank" rel="noopener" class="btn btn-secondary">Join us</a>
-          </div>
-        </div>
-
-        <div class="reveal grid grid-cols-4 gap-3 md:gap-4">
-          {previewMembers.map((m, i) => (
-            <div class:list={["overflow-hidden rounded-2xl ring-1 ring-line aspect-[4/5]", i % 2 === 1 && "translate-y-6"]}>
-              <Image src={staffPhoto(m.photo)!} alt={m.name} width={240} format="webp" quality={75} class="h-full w-full object-cover" style={m.photoPosition ? `object-position:${m.photoPosition}` : undefined} />
-            </div>
-          ))}
-          <a href="/team" class:list={["flex aspect-[4/5] flex-col items-center justify-center rounded-2xl border border-line bg-white text-ink transition hover:border-brand-300 hover:text-brand-700", previewMembers.length % 2 === 1 && "translate-y-6"]}>
-            <span class="font-display text-3xl font-medium">+{extraCount}</span>
-            <span class="text-xs text-ink-muted">more</span>
-          </a>
-        </div>
-      </div>
-    </Container>
-  </section>
-
   <!-- ================= CTA ================= -->
-  <section class="pb-24 md:pb-32">
+  <section class="py-24 md:py-32">
     <Container>
       <div class="rounded-3xl bg-brand-700 px-8 py-16 text-center md:px-16 md:py-20">
         <div>

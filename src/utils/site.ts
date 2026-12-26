@@ -1,5 +1,8 @@
-// Shared site data. Update links, stats and the current exam here and every
-// page picks up the change.
+// Shared site data. Update links and the current exam here and every page
+// picks up the change.
+import { staffPhoto } from "@utils/team";
+import ajayPhoto from "@assets/testimonials/ajay-sawant.png";
+import theenashPhoto from "@assets/testimonials/theenash-sengupta.png";
 
 export const links = {
   discord: "https://discord.com/invite/Sq3nTXyS6D",
@@ -33,13 +36,8 @@ export const currentExam = {
   ],
 };
 
-export const stats = [
-  { value: "1,500+", label: "Exam competitors" },
-  { value: "19", label: "Countries represented" },
-  { value: "700+", label: "Discord community members" },
-  { value: "~300", label: "Practice problems in Lamnhaj's Guide" },
-];
-
+// All programs show on the home page; the ones marked `resource` also show on
+// the Resources page.
 export const programs = [
   {
     title: "Competitions",
@@ -63,6 +61,7 @@ export const programs = [
     external: true,
     cta: "Open the guide",
     tags: ["200 pages", "~300 problems", "2 mock exams"],
+    resource: true,
   },
   {
     title: "Monthly Challenges",
@@ -87,6 +86,7 @@ export const programs = [
     external: true,
     cta: "Apply for a mentor",
     tags: ["Free", "1:1", "IBO medalists"],
+    resource: true,
   },
 ];
 
@@ -94,19 +94,21 @@ export const testimonials = [
   {
     name: "Eric Liu",
     title: "2x USABO Finalist, IBO Silver Medalist",
-    photo: "EricLiu.png",
+    photo: staffPhoto("EricLiu.png"),
     quote:
       "Mitosisphere is a great organization that provided countless opportunities for me to grow in biology. Their online resources and practice problems allowed me to prepare for USABO in an engaging way, especially through the homework they provided for Baology. Monthly challenges and mock opens gave me realistic tests to gauge my readiness for the real competition. The community is also super welcoming and helpful, making Mitosisphere a great place to develop your skills!",
   },
   {
     name: "Ajay Sawant",
     title: "2026 USABO Finalist",
+    photo: ajayPhoto,
     quote:
       "Mitosisphere introduced me to a warm and welcoming biology community that really helped to cultivate my love and appreciation for the biological world. I first learned about Mitosisphere through the monthly challenges, which helped me to prepare for the USABO Open and Semifinal exams by introducing me to a plethora of topics with the necessary depth to appreciate and understand them. Lamnhaj's Guide to USABO also helps greatly with this; it not only provides practice questions like the monthly challenges, but also provides a structured curriculum on all the topics. Additionally, the staff and community have an infectious passion for biology, which helped me to connect with the content on a deeper level.",
   },
   {
     name: "Theenash Sengupta",
     title: "2026 USABO Finalist",
+    photo: theenashPhoto,
     quote:
       "Combining creative question writers, a polished training platform, and airtight competition schedules, Mitosisphere is an organization like few others. Each one of their problems helped me see biology from a new angle, elegantly integrating concepts from every corner of the textbook canon and helping build confidence in problem-solving. I strongly recommend checking out their long list of resources for anyone interested in beginning a journey in competitive biology!",
   },

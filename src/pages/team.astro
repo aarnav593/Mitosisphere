@@ -8,16 +8,15 @@ import { leadershipTeam, sectionLeads, generalTeam, advisoryBoard } from "@utils
 import { links } from "@utils/site";
 
 const groups = [
-  { name: "Content", blurb: "Write and review our exams, challenges and study materials." },
-  { name: "Outreach", blurb: "Grow our community and spread the word." },
-  { name: "Technology", blurb: "Build and maintain our website." },
-  { name: "India Branch Head", label: "Regional", blurb: "Lead Mitosisphere's work in India." },
+  { name: "Content", blurb: "Writes and reviews our exams, challenges and study materials." },
+  { name: "Outreach", blurb: "Spreads the word." },
+  { name: "Technology", blurb: "Keeps things running smoothly." },
 ].map((g) => ({ ...g, members: generalTeam.filter((m) => m.role === g.name) }));
 ---
 
 <Layout title="Our Team" description="Meet the students behind Mitosisphere.">
   <PageHeader
-    eyebrow="Our team"
+    eyebrow="Our Team"
     description="The writers, organizers and builders behind Mitosisphere."
   >
     Meet the <span class="accent-italic">people</span> behind the papers.
@@ -30,7 +29,7 @@ const groups = [
         <div>
           <p class="eyebrow">Leadership</p>
           <h2 class="font-display mt-4 text-4xl font-medium">Co-Presidents</h2>
-          <p class="mt-4 text-ink-muted">Leading Mitosisphere's mission to make advanced biology accessible to students everywhere.</p>
+          <p class="mt-4 text-ink-muted">Leading Mitosisphere's mission.</p>
         </div>
         <div class="grid max-w-2xl grid-cols-2 gap-5 md:gap-8">
           {leadershipTeam.map((m) => <TeamMember {...m} size="lg" />)}
@@ -43,8 +42,8 @@ const groups = [
   <section class="border-y border-line bg-white py-20 md:py-24">
     <Container>
       <div class="mx-auto max-w-6xl">
-        <p class="eyebrow">Section leads</p>
-        <h2 class="font-display mt-4 text-4xl font-medium">Heads of each team</h2>
+        <p class="eyebrow">Section Leads</p>
+        <h2 class="font-display mt-4 text-4xl font-medium">Heads of Each Team</h2>
         <div class="mt-10 grid max-w-4xl grid-cols-2 gap-5 md:grid-cols-3 md:gap-8">
           {sectionLeads.map((m) => <TeamMember {...m} />)}
         </div>
@@ -60,20 +59,20 @@ const groups = [
           <div>
             <div class="flex flex-col gap-2 border-b border-line pb-5 md:flex-row md:items-end md:justify-between">
               <div>
-                <h2 class="font-display text-3xl font-medium">{g.label ?? `${g.name} team`}</h2>
+                <h2 class="font-display text-3xl font-medium">{g.name} Team</h2>
                 <p class="mt-1 text-ink-muted">{g.blurb}</p>
               </div>
-              <span class="text-sm text-ink-muted">{g.members.length} {g.members.length === 1 ? "member" : "members"}</span>
+              <span class="text-sm text-ink-muted">{g.members.length} {g.members.length === 1 ? "Member" : "Members"}</span>
             </div>
             <div class="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-              {g.members.map((m) => <TeamMember {...m} size="sm" hideRole={!g.label} />)}
+              {g.members.map((m) => <TeamMember {...m} size="sm" hideRole />)}
             </div>
           </div>
         ))}
 
         <div>
           <div class="border-b border-line pb-5">
-            <h2 class="font-display text-3xl font-medium">Advisory board</h2>
+            <h2 class="font-display text-3xl font-medium">Advisory Board</h2>
             <p class="mt-1 text-ink-muted">Advisors who help guide the organization.</p>
           </div>
           <div class="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">

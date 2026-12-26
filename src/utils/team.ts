@@ -43,6 +43,7 @@ export const generalTeam: Member[] = [
   { name: "Siddanth Venkatesan", role: "Content", photo: "sid_venk.png" },
   { name: "Ken Zeng", role: "Content", photo: "Ken.png" },
   { name: "Nikoloz Tkebuchava", role: "Content", photo: "Nikolez.png" },
+  { name: "Deepak Praveen Kumar", role: "Content", photo: "DeepakPraveenKumar.png" },
   { name: "Arnav Dusad", role: "Outreach", photo: "Arnav_dusad.png", photoPosition: "center top" },
   { name: "Yogan Mahesh", role: "Outreach", photo: "Yogan.png" },
   { name: "Max Sun", role: "Outreach", photo: "max.png" },
@@ -51,7 +52,6 @@ export const generalTeam: Member[] = [
   { name: "Dipisha Subedi", role: "Technology", photo: "Dipisha.jpg" },
   { name: "Eli Feldman", role: "Technology", photo: "Eli.png" },
   { name: "Sarah Park", role: "Technology", photo: "sarah-park.jpg" },
-  { name: "Deepak Praveen Kumar", role: "India Branch Head", photo: "DeepakPraveenKumar.png" },
 ];
 
 export const advisoryBoard: Member[] = [

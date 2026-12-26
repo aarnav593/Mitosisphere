@@ -26,7 +26,6 @@ const channels = [
 
 <Layout title="Contact" description="Get in touch with the Mitosisphere team.">
   <PageHeader
-    eyebrow="Contact"
     description="Have a question or want to get in touch? Reach out to the right team below."
   >
     We'd love to <span class="accent-italic">hear from you.</span>
@@ -43,25 +42,6 @@ const channels = [
             <a href={c.href} class="text-link mt-auto break-all pt-7">{c.label} <Icon name="uil:arrow-right" class="h-5 w-5 shrink-0" /></a>
           </div>
         ))}
-      </div>
-
-      <div class="mx-auto mt-5 grid max-w-5xl gap-5 sm:grid-cols-2">
-        <a href={links.discord} target="_blank" rel="noopener" class="panel panel-hover flex items-center gap-4 p-6">
-          <span class="icon-chip"><Icon name="simple-icons:discord" class="h-5 w-5" /></span>
-          <div>
-            <p class="font-semibold text-ink">Discord</p>
-            <p class="text-sm text-ink-muted">Chat with staff and 700+ students</p>
-          </div>
-          <Icon name="uil:arrow-up-right" class="ml-auto h-5 w-5 text-ink-muted" />
-        </a>
-        <a href={links.instagram} target="_blank" rel="noopener" class="panel panel-hover flex items-center gap-4 p-6">
-          <span class="icon-chip aqua"><Icon name="uil:instagram" class="h-6 w-6" /></span>
-          <div>
-            <p class="font-semibold text-ink">Instagram</p>
-            <p class="text-sm text-ink-muted">@mitosisphere</p>
-          </div>
-          <Icon name="uil:arrow-up-right" class="ml-auto h-5 w-5 text-ink-muted" />
-        </a>
       </div>
     </Container>
   </section>
