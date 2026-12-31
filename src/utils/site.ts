@@ -32,7 +32,7 @@ export const currentExam = {
     { label: "Format", value: "50 MCQs" },
     { label: "Time", value: "50 minutes" },
     { label: "Prizes", value: "$100 + certificates" },
-    { label: "Date", value: "TBD" },
+    { label: "Date", value: "Mid-to-late January; exact date TBD" },
   ],
 };
 
@@ -43,24 +43,22 @@ export const programs = [
     title: "Competitions",
     icon: "uil:trophy",
     short:
-      "The p+q series mirrors the USABO Open and Semifinal exams, alongside BioBowl in Science Bowl format.",
+      "The p+q exam series mirrors the USABO Open and Semifinal Exams, alongside our Science Bowl-style Bio-Bowl.",
     long:
       "Challenge yourself with our full competition suite: the p+q series (Opens and Semifinals mirroring USABO difficulty), Mitosisphere BioBowl (Science Bowl format), and Monthly Challenges for continuous practice throughout the year.",
     href: "/competitions",
     cta: "See competitions",
-    tags: ["p+q=1", "(p+q)²=1", "BioBowl"],
   },
   {
     title: "Lamnhaj's Guide to USABO",
     icon: "uil:book-open",
     short:
-      "A 200-page, USABO Finalist-reviewed textbook with topic guides, ~300 practice problems and two full mock exams.",
+      "A 200-page, USABO Finalist-reviewed textbook with topic guides, ~300 practice problems, and two full mock exams.",
     long:
       "A USABO Finalist-reviewed 200-page textbook with detailed topic guides and strategies for approaching the USABO. Included are nearly 300 practice problems, 2 full-length practice exams with solutions, exam pacing strategies, and more.",
     href: links.guide,
     external: true,
     cta: "Open the guide",
-    tags: ["200 pages", "~300 problems", "2 mock exams"],
     resource: true,
   },
   {
@@ -70,22 +68,19 @@ export const programs = [
       "A fresh problem set every month with full solutions and community discussion, to stay sharp between seasons.",
     long:
       "Stay sharp year-round. New question sets are released every month at varied difficulty levels, with community discussions and detailed solutions to keep your skills fresh between competition seasons.",
-    href: links.discord,
-    external: true,
-    cta: "Join the Discord",
-    tags: ["Monthly", "Full solutions", "Discord"],
+    href: "/archives#monthly",
+    cta: "See previous challenges",
   },
   {
-    title: "Mentorship Program",
+    title: "Free Mentorship Program",
     icon: "uil:users-alt",
     short:
-      "Free one-on-one coaching from IBO medalists and ISEF finalists on olympiad prep, research and more.",
+      "Free one-on-one coaching from IBO medalists and ISEF finalists on olympiad prep, research, and more.",
     long:
       "Free personalized coaching from IBO medalists and ISEF finalists. Get expert guidance on USABO preparation, research competitions, internship applications, and more.",
     href: links.mentorshipApplication,
     external: true,
     cta: "Apply for a mentor",
-    tags: ["Free", "1:1", "IBO medalists"],
     resource: true,
   },
 ];
@@ -118,4 +113,6 @@ export const partners = [
   { href: "https://discord.gg/CUUwVAVveD", img: "/partners/bods.png", name: "Biology Olympiads Discord Server" },
   { href: "https://www.sciovirtual.org/", img: "/partners/sciovirtual.png", name: "ScioVirtual" },
   { href: "https://pandorax.org/", img: "/partners/pandorax.png", name: "PandoraX" },
+  { href: "https://baology.org/", img: "/partners/baologyLogo.png", name: "Baology" },
+  { href: "https://isobowl.com/", img: "/partners/isobowl.png", name: "ISOBowl" },
 ];

@@ -8,7 +8,7 @@ import { leadershipTeam, sectionLeads, generalTeam, advisoryBoard } from "@utils
 import { links } from "@utils/site";
 
 const groups = [
-  { name: "Content", blurb: "Writes and reviews our exams, challenges and study materials." },
+  { name: "Content", blurb: "Writes and reviews our exams, challenges, and study materials." },
   { name: "Outreach", blurb: "Spreads the word." },
   { name: "Technology", blurb: "Keeps things running smoothly." },
 ].map((g) => ({ ...g, members: generalTeam.filter((m) => m.role === g.name) }));
@@ -17,7 +17,7 @@ const groups = [
 <Layout title="Our Team" description="Meet the students behind Mitosisphere.">
   <PageHeader
     eyebrow="Our Team"
-    description="The writers, organizers and builders behind Mitosisphere."
+    description="The writers, organizers, and builders behind Mitosisphere."
   >
     Meet the <span class="accent-italic">people</span> behind the papers.
   </PageHeader>
@@ -90,7 +90,7 @@ const groups = [
         <div class="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 class="font-display text-3xl md:text-4xl font-medium text-white">Want to see your name here?</h2>
-            <p class="mt-3 max-w-lg text-white/80">We're recruiting question writers, organizers and especially outreach team members.</p>
+            <p class="mt-3 max-w-lg text-white/80">We're recruiting question writers, organizers, and especially outreach team members.</p>
           </div>
           <a href={links.staffApplication} target="_blank" rel="noopener" class="btn btn-light shrink-0">
             <Icon name="uil:file-alt" class="h-5 w-5" /> Apply to join

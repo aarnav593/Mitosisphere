@@ -13,7 +13,7 @@ const resources = programs.filter((p) => p.resource);
     eyebrow="Resources"
     description="Resources designed to power your biology journey, from our own textbook to one-on-one mentorship."
   >
-    Two ways to <span class="accent-italic">level up.</span>
+    Tools to support <span class="accent-italic">your journey.</span>
   </PageHeader>
 
   <section class="py-20 md:py-28">
@@ -25,7 +25,6 @@ const resources = programs.filter((p) => p.resource);
             <div>
               <h2 class="font-display text-3xl font-medium">{p.title}</h2>
               <p class="mt-3 text-ink-muted leading-relaxed">{p.long}</p>
-              <p class="mt-4 text-sm font-medium text-ink-muted">{p.tags.join("  ·  ")}</p>
             </div>
             <a
               href={p.href}
@@ -45,7 +44,7 @@ const resources = programs.filter((p) => p.resource);
       <div class="panel mx-auto flex max-w-5xl flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-10">
         <div>
           <h2 class="font-display text-2xl md:text-3xl font-medium">Not sure where to start?</h2>
-          <p class="mt-2 text-ink-muted">Ask in our Discord. 700+ students and staff are happy to point you in the right direction.</p>
+          <p class="mt-2 text-ink-muted">Join the discord. 700+ students and staff are happy to point you in the right direction.</p>
         </div>
         <a href={links.discord} target="_blank" rel="noopener" class="btn btn-primary shrink-0">
           <Icon name="simple-icons:discord" class="h-4 w-4" /> Join the Discord

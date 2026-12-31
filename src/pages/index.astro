@@ -26,7 +26,7 @@ const initials = (name: string) =>
         </h1>
 
         <p class="mt-6 max-w-xl text-lg md:text-xl text-ink-muted">
-          Mitosisphere is a fully student-led nonprofit dedicated to making advanced biology more captivating and accessible to students worldwide.
+          Mitosisphere is a fully student-led nonprofit committed to making advanced biology more captivating and accessible for students worldwide.
         </p>
 
         <div class="mt-10 flex items-center gap-4">
@@ -36,7 +36,7 @@ const initials = (name: string) =>
             ))}
           </div>
           <p class="text-sm text-ink-muted">
-            Led by a team of <span class="font-semibold text-ink">25</span> students dedicated to making quality educational material.
+            Led by a team of <span class="font-semibold text-ink">25</span> students dedicated to providing quality educational resources.
           </p>
         </div>
       </div>
@@ -48,12 +48,9 @@ const initials = (name: string) =>
   <!-- ================= PROGRAMS ================= -->
   <section class="pt-16 pb-24 md:pb-32">
     <Container>
-      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <Sectionhead eyebrow="What we do" align="left">
-          <Fragment slot="title">Everything you need, from your first textbook to the <span class="accent-italic">national finals.</span></Fragment>
-        </Sectionhead>
-        <a href="/resources" class="text-link shrink-0">All resources <Icon name="uil:arrow-right" class="h-5 w-5" /></a>
-      </div>
+      <Sectionhead eyebrow="What we do" align="left">
+        <Fragment slot="title">Everything you need, from your first textbook to personalized support.</Fragment>
+      </Sectionhead>
 
       <div class="mt-14 grid gap-5 md:grid-cols-2">
         {programs.map((p, i) => (
@@ -82,13 +79,11 @@ const initials = (name: string) =>
         <Fragment slot="title">Hear from <span class="accent-italic">USABO finalists</span> in our community.</Fragment>
       </Sectionhead>
 
-      <figure class="reveal panel relative mx-auto mt-16 max-w-5xl overflow-hidden p-8 md:p-14">
-        <Icon name="bx:bxs-quote-alt-left" class="pointer-events-none absolute right-8 top-8 h-20 w-20 text-[#F0F0F3] md:right-12 md:top-10" aria-hidden="true" />
+      <figure class="reveal panel relative mx-auto mt-16 max-w-5xl overflow-hidden p-8 md:p-10">
         <div class="relative">
           <div>
-            <blockquote>
-              <p class="font-display text-xl md:text-[1.65rem] leading-relaxed text-ink">&ldquo;{featured.quote}&rdquo;</p>
-            </blockquote>
+            <Icon name="bx:bxs-quote-alt-left" class="h-8 w-8 text-[#DCDCE3]" />
+            <blockquote class="mt-4 text-ink-soft leading-relaxed">{featured.quote}</blockquote>
             <figcaption class="mt-8 flex items-center gap-4">
               {featured.photo && (
                 <Image src={featured.photo} alt="" width={112} height={112} format="webp" class="h-14 w-14 rounded-full object-cover ring-1 ring-line" />
@@ -127,7 +122,7 @@ const initials = (name: string) =>
   <!-- ================= PARTNERS ================= -->
   <section class="border-y border-line bg-white py-14">
     <Container>
-      <p class="text-center text-sm font-medium text-ink-muted">In partnership with</p>
+      <p class="text-center text-sm font-medium text-ink-muted">In partnership with:</p>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-x-14 gap-y-8">
         {partners.map((p) => (
           <a href={p.href} target="_blank" rel="noopener" class="opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0">
@@ -147,7 +142,7 @@ const initials = (name: string) =>
             Help the next generation of biologists <span class="italic">divide and conquer.</span>
           </h2>
           <p class="mx-auto mt-5 max-w-xl text-lg text-white/80">
-            We're looking for question writers, organizers and especially outreach team members. Or just come hang out with 700+ biology nerds.
+            We're looking for question writers, organizers, and especially outreach team members. Or just come hang out with 700+ biology nerds.
           </p>
           <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
             <a href={links.staffApplication} target="_blank" rel="noopener" class="btn btn-light">
