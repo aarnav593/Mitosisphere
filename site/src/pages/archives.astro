@@ -9,14 +9,12 @@ interface Paper {
   title: string;
   exam?: string;
   solutions?: string;
-  /* Button text when the solutions file is only an answer key */
-  solutionsLabel?: string;
   /* Set instead of exam/solutions for a link to a folder of papers */
   folder?: string;
 }
 
 const monthlyChallenges: Paper[] = [
-  { title: "2026 Summer Challenge", exam: "/archives/2026-summer-challenge-exam.pdf", solutions: "/archives/2026-summer-challenge-solutions.pdf", solutionsLabel: "Answer key" },
+  { title: "2026 Summer Challenge", exam: "/archives/2026-summer-challenge-exam.pdf", solutions: "/archives/2026-summer-challenge-solutions.pdf" },
   { title: "April 2026 Challenge", exam: "/archives/2026-04-monthly-exam.pdf", solutions: "/archives/2026-04-monthly-solutions.pdf" },
   { title: "September 2025 Challenge", exam: "/archives/2025-09-monthly-exam.pdf", solutions: "/archives/2025-09-monthly-solutions.pdf" },
   { title: "August 2025 Challenge", exam: "/archives/2025-08-monthly-exam.pdf", solutions: "/archives/2025-08-monthly-solutions.pdf" },
@@ -92,7 +90,7 @@ const sections = [
                       )}
                       {paper.solutions && (
                         <a href={paper.solutions} target="_blank" rel="noopener" class="btn btn-sm bg-brand-50 text-brand-700 hover:bg-brand-100">
-                          <Icon name="uil:check-circle" class="h-4 w-4" /> {paper.solutionsLabel ?? "Solutions"}
+                          <Icon name="uil:check-circle" class="h-4 w-4" /> Solutions
                         </a>
                       )}
                     </div>
