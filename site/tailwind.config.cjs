@@ -34,8 +34,8 @@ module.exports = {
         line: "#E4E4E9",
       },
       fontFamily: {
-        sans: ["Figtree Variable", ...defaultTheme.fontFamily.sans],
-        display: ["Figtree Variable", ...defaultTheme.fontFamily.sans],
+        sans: ["Inter Variable", ...defaultTheme.fontFamily.sans],
+        display: ["Lora Variable", "Georgia", ...defaultTheme.fontFamily.serif],
       },
       boxShadow: {
         soft: "0 1px 2px rgba(22,18,42,0.04), 0 8px 24px -12px rgba(22,18,42,0.10)",

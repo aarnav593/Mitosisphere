@@ -29,7 +29,7 @@ html {
 body {
     background-color: var(--paper);
     color: var(--ink-soft);
-    font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
     line-height: 1.65;
     overflow-x: hidden;
 }
@@ -51,7 +51,7 @@ h1, h2, h3, h4 {
 
 /* ---------- Typography helpers ---------- */
 .font-display {
-    font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Lora Variable', Georgia, serif;
     letter-spacing: -0.02em;
 }
 
@@ -195,7 +195,7 @@ h1, h2, h3, h4 {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Lora Variable', Georgia, serif;
     font-weight: 600;
     color: var(--brand-deep);
     background: var(--tint);
