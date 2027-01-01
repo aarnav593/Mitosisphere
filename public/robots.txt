@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://mitosisphere.netlify.app/sitemap-index.xml
+Sitemap: https://mitosisphere.org/sitemap.xml

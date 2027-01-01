@@ -1,0 +1,40 @@
+// Team roster. Add a photo to src/assets/staff/ and put its file name here;
+// scripts/images.js resizes it before every dev run and build.
+
+export const leadershipTeam = [
+  { name: "Jake Rosenblum", role: "Co-President", photo: "Jake.JPG", photoPosition: "center 25%" },
+  { name: "Shriyan Junnuthulla", role: "Co-President", photo: "Shriyan.png", photoPosition: "center 25%" },
+];
+
+export const sectionLeads = [
+  { name: "Anish Kunapareddy", role: "Head of Content", photo: "AnishKunapareddy.png" },
+  { name: "Aarnav Suwal", role: "Head of Technology", photo: "Aarnav.jpeg", photoPosition: "center 30%" },
+  { name: "Candace Pun", role: "Head of Outreach", photo: "Candace.png", photoPosition: "center 15%" },
+];
+
+export const generalTeam = [
+  { name: "Srikar Reddy", role: "Content", photo: "Srikar.png" },
+  { name: "Aryan Adappa", role: "Content", photo: "aryanadappa.png" },
+  { name: "Vedanth Reddyvari", role: "Content", photo: "Vedanth.png" },
+  { name: "Donnelly Qin", role: "Content", photo: "Donelly.png" },
+  { name: "Justin Yuan", role: "Content", photo: "justinYuan.png" },
+  { name: "Eric Liu", role: "Content", photo: "EricLiu.png" },
+  { name: "Manasvi Nalasani", role: "Content", photo: "Manasvi.png" },
+  { name: "Malachi Dawson", role: "Content", photo: "Malachi.png" },
+  { name: "Siddanth Venkatesan", role: "Content", photo: "sid_venk.png" },
+  { name: "Ken Zeng", role: "Content", photo: "Ken.png" },
+  { name: "Nikoloz Tkebuchava", role: "Content", photo: "Nikolez.png" },
+  { name: "Deepak Praveen Kumar", role: "Content", photo: "DeepakPraveenKumar.png" },
+  { name: "Arnav Dusad", role: "Outreach", photo: "Arnav_dusad.png", photoPosition: "center top" },
+  { name: "Yogan Mahesh", role: "Outreach", photo: "Yogan.png" },
+  { name: "Max Sun", role: "Outreach", photo: "max.png" },
+  { name: "Kiaan Saraiya", role: "Outreach", photo: "kiaan-saraiya.jpg" },
+  { name: "Jason Yan", role: "Outreach", photo: "JasonYan.png" },
+  { name: "Dipisha Subedi", role: "Technology", photo: "Dipisha.jpg" },
+  { name: "Eli Feldman", role: "Technology", photo: "Eli.png" },
+  { name: "Sarah Park", role: "Technology", photo: "sarah-park.jpg" },
+];
+
+export const advisoryBoard = [
+  { name: "Ethan Guo", role: "Advisory Board", photo: "Ethan.png" },
+];
