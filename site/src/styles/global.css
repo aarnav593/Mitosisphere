@@ -51,7 +51,8 @@ h1, h2, h3, h4 {
 
 /* ---------- Typography helpers ---------- */
 .font-display {
-    font-family: 'Lora Variable', Georgia, serif;
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-optical-sizing: auto;
     letter-spacing: -0.02em;
 }
 
@@ -195,7 +196,7 @@ h1, h2, h3, h4 {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Lora Variable', Georgia, serif;
+    font-family: 'Fraunces Variable', Georgia, serif;
     font-weight: 600;
     color: var(--brand-deep);
     background: var(--tint);
