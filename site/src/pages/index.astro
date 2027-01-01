@@ -1,0 +1,159 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/container.astro";
+import Sectionhead from "@components/sectionhead.astro";
+import HeroVisual from "@components/HeroVisual.astro";
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import { links, programs, testimonials, partners } from "@utils/site";
+import { allMembers, staffPhoto } from "@utils/team";
+
+const [featured, ...otherTestimonials] = testimonials;
+
+const previewMembers = allMembers.filter((m) => staffPhoto(m.photo)).slice(0, 4);
+
+const initials = (name: string) =>
+  name.split(" ").map((w) => w[0]).slice(0, 2).join("");
+---
+
+<Layout title="Advanced Biology Made Accessible">
+  <!-- ================= HERO ================= -->
+  <section class="relative overflow-hidden">
+    <Container class="relative grid items-center gap-12 pt-14 pb-4 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-0">
+      <div>
+        <h1 class="font-display text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem] font-medium">
+          Advanced biology made <span class="accent-italic">accessible.</span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-lg md:text-xl text-ink-muted">
+          Mitosisphere is a fully student-led nonprofit committed to making advanced biology more captivating and accessible for students worldwide.
+        </p>
+
+        <div class="mt-10 flex items-center gap-4">
+          <div class="flex shrink-0 -space-x-2.5">
+            {previewMembers.map((m) => (
+              <Image src={staffPhoto(m.photo)!} alt="" width={80} height={80} format="webp" class="h-9 w-9 rounded-full object-cover ring-2 ring-paper" style={m.photoPosition ? `object-position:${m.photoPosition}` : undefined} />
+            ))}
+          </div>
+          <p class="text-sm text-ink-muted">
+            Led by a team of <span class="font-semibold text-ink">25</span> students dedicated to providing quality educational resources.
+          </p>
+        </div>
+      </div>
+
+      <HeroVisual />
+    </Container>
+  </section>
+
+  <!-- ================= PROGRAMS ================= -->
+  <section class="pt-16 pb-24 md:pb-32">
+    <Container>
+      <Sectionhead eyebrow="What we do" align="left">
+        <Fragment slot="title">Everything you need, from your first textbook to personalized support.</Fragment>
+      </Sectionhead>
+
+      <div class="mt-14 grid gap-5 md:grid-cols-2">
+        {programs.map((p, i) => (
+          <a
+            href={p.href}
+            {...(p.external ? { target: "_blank", rel: "noopener" } : {})}
+            class="reveal panel panel-hover group flex flex-col p-7 md:p-9"
+            style={`transition-delay:${(i % 2) * 80}ms`}
+          >
+            <div class="flex items-start justify-between gap-6">
+              <h3 class="font-display text-2xl md:text-[1.7rem] font-medium">{p.title}</h3>
+              <span class="icon-chip"><Icon name={p.icon} class="h-6 w-6" /></span>
+            </div>
+            <p class="mt-3 text-ink-muted">{p.short}</p>
+            <span class="text-link mt-auto pt-7">{p.cta} <Icon name="uil:arrow-right" class="h-5 w-5" /></span>
+          </a>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section id="testimonials" class="pb-24 md:pb-32 scroll-mt-28">
+    <Container>
+      <Sectionhead eyebrow="Testimonials">
+        <Fragment slot="title">Hear from <span class="accent-italic">USABO finalists</span> in our community.</Fragment>
+      </Sectionhead>
+
+      <figure class="reveal panel relative mx-auto mt-16 max-w-5xl overflow-hidden p-8 md:p-10">
+        <div class="relative">
+          <div>
+            <Icon name="bx:bxs-quote-alt-left" class="h-8 w-8 text-[#DCDCE3]" />
+            <blockquote class="mt-4 text-ink-soft leading-relaxed">{featured.quote}</blockquote>
+            <figcaption class="mt-8 flex items-center gap-4">
+              {featured.photo && (
+                <Image src={featured.photo} alt="" width={112} height={112} format="webp" class="h-14 w-14 rounded-full object-cover ring-1 ring-line" />
+              )}
+              <div>
+                <p class="font-semibold text-ink">{featured.name}</p>
+                <p class="text-sm text-brand-600 font-medium">{featured.title}</p>
+              </div>
+            </figcaption>
+          </div>
+        </div>
+      </figure>
+
+      <div class="mx-auto mt-5 grid max-w-5xl gap-5 md:grid-cols-2">
+        {otherTestimonials.map((t, i) => (
+          <figure class="reveal panel flex flex-col p-8 md:p-10" style={`transition-delay:${i * 80}ms`}>
+            <Icon name="bx:bxs-quote-alt-left" class="h-8 w-8 text-[#DCDCE3]" />
+            <blockquote class="mt-4 text-ink-soft leading-relaxed">{t.quote}</blockquote>
+            <figcaption class="mt-auto flex items-center gap-4 pt-8">
+              {t.photo ? (
+                <Image src={t.photo} alt="" width={112} format="webp" class="h-14 w-14 shrink-0 rounded-full object-cover object-top ring-1 ring-line" />
+              ) : (
+                <span class="avatar-fallback h-14 w-14 shrink-0 rounded-full text-sm" aria-hidden="true">{initials(t.name)}</span>
+              )}
+              <div>
+                <p class="font-semibold text-ink">{t.name}</p>
+                <p class="text-sm text-brand-600 font-medium">{t.title}</p>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- ================= PARTNERS ================= -->
+  <section class="border-y border-line bg-white py-14">
+    <Container>
+      <p class="text-center text-sm font-medium text-ink-muted">In partnership with:</p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-14 gap-y-8">
+        {partners.map((p) => (
+          <a href={p.href} target="_blank" rel="noopener" class="opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0">
+            <img src={p.img} alt={p.name} class="h-9 md:h-11 w-auto mix-blend-multiply" loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="py-24 md:py-32">
+    <Container>
+      <div class="rounded-3xl bg-brand-700 px-8 py-16 text-center md:px-16 md:py-20">
+        <div>
+          <h2 class="font-display mx-auto max-w-3xl text-4xl md:text-5xl font-medium leading-tight text-white">
+            Help the next generation of biologists <span class="italic">divide and conquer.</span>
+          </h2>
+          <p class="mx-auto mt-5 max-w-xl text-lg text-white/80">
+            We're looking for question writers, organizers, and especially outreach team members. Or just come hang out with 700+ biology nerds.
+          </p>
+          <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href={links.staffApplication} target="_blank" rel="noopener" class="btn btn-light">
+              <Icon name="uil:file-alt" class="h-5 w-5" /> Staff application
+            </a>
+            <a href={links.discord} target="_blank" rel="noopener" class="btn btn-outline-light">
+              <Icon name="simple-icons:discord" class="h-4 w-4" /> Join our Discord
+            </a>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+</Layout>
